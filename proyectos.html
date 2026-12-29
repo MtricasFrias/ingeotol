@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; require-trusted-types-for 'script'; trusted-types ingeotol; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex">
+<title>Proyectos | INGEOTOL</title>
+<meta name="description" content="Mapa interactivo de los estudios recientes de INGEOTOL en el Tolima y trece casos contados desde el suelo.">
+<meta name="theme-color" content="#0e2730">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CO">
+<meta property="og:site_name" content="INGEOTOL">
+<meta property="og:title" content="Proyectos | INGEOTOL">
+<meta property="og:description" content="Mapa interactivo de los estudios recientes de INGEOTOL en el Tolima y trece casos contados desde el suelo.">
+<meta property="og:image" content="https://mtricasfrias.github.io/ingeotol/img/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="INGEOTOL, ingeniería integral desde el suelo">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/simbolo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icono-180.png">
+<link rel="stylesheet" href="css/estilo.css">
+<script src="js/iso.js" defer></script>
+<script src="js/datos.js" defer></script>
+<script src="js/lito.js" defer></script>
+<script src="js/mapa.js" defer></script>
+<script src="js/perfilio.js" defer></script>
+<script src="js/casos.js" defer></script>
+<script src="js/sitio.js" defer></script>
+<script src="js/proyectos.js" defer></script>
+</head>
+<body class="p-proyectos">
+<a class="salto" href="#contenido">Ir al contenido</a>
+<header class="barra">
+  <div class="barra-in">
+    <a class="marca" href="index.html"><img src="img/logo-claro.svg" width="371" height="86" alt="INGEOTOL, inicio"></a>
+    <button class="menu-boton" type="button" aria-expanded="false" aria-controls="menu"><span class="sr">Menú</span><svg class="ic" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/></svg></button>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <a href="index.html#servicios">Servicios</a>
+      <a href="proyectos.html">Proyectos</a>
+      <a href="index.html#laboratorio">Laboratorio</a>
+      <a href="aprender.html">Aprender</a>
+      <a href="index.html#nosotros">Nosotros</a>
+      <a class="boton" href="index.html#cotizar">Cotizar proyecto</a>
+    </nav>
+  </div>
+</header>
+<noscript><p class="sin-js">Active JavaScript en su navegador para ver el mapa y las lecciones. Para cotizar, escriba a ingeotol@gmail.com.</p></noscript>
+<main id="contenido">
+<section class="mapon">
+  <div class="mapon-in">
+    <div class="mapon-t">
+      <h1>El Tolima, estudio por estudio</h1>
+      <p><b data-c="mapa">290</b> estudios recientes en <b data-c="municipios">34</b> municipios. Toque un municipio para ver qué se ha hecho allí.</p>
+    </div>
+    <div class="mapon-m"><div class="mapa" id="mapa"></div><div class="ficha" id="ficha" aria-live="polite"></div></div>
+    <div class="filtros" id="filtros">
+      <div><h2 id="ft">Tipo de obra</h2><div class="barras" id="tipos" role="group" aria-labelledby="ft"></div></div>
+      <div class="campo"><label for="serv">Servicio</label><select id="serv"><option value="">Todos</option></select></div>
+      <div><h2 id="fa">Año</h2><div class="anios" id="anios" role="group" aria-labelledby="fa"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="franja apenas">
+  <div class="apenas-in">
+    <h2>Este mapa apenas empieza</h2>
+    <p class="lead">Aquí están solo los estudios del archivo digital reciente, los que ya se pudieron rastrear uno por uno. INGEOTOL trabaja desde antes: el archivo anterior, de varios teras, todavía falta sumarlo.</p>
+    <p>Cada punto se dibuja dentro de su municipio, pero no en el lote exacto, para cuidar la información de los clientes. También hay trabajos en <span id="fuera">otros departamentos</span>.</p>
+  </div>
+  <div class="tabla-in" tabindex="0" role="region" aria-label="Tabla de estudios por municipio"><table><caption class="sr">Estudios por municipio</caption><thead><tr><th scope="col">Municipio</th><th scope="col">Estudios</th><th scope="col">Lo más frecuente</th></tr></thead><tbody id="tabla"></tbody></table></div>
+</section>
+
+<section class="casos" id="casos">
+  <div class="franja">
+    <h2>Escoja un caso y baje por el suelo</h2>
+    <div class="casos-in">
+      <div class="casos-l" id="lista" role="tablist" aria-label="Casos" aria-orientation="vertical"></div>
+      <article class="caso" id="caso" role="tabpanel" tabindex="-1"></article>
+    </div>
+    <p class="nota">Dibujos sin escala: muestran el orden de las capas, no su espesor exacto. Las soluciones son las que propuso cada estudio.</p>
+  </div>
+</section>
+</main>
+<footer class="pie">
+  <svg class="estratos" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path class="e-ver" d="M0 26C180 4 330 44 560 30S980 2 1160 22 1360 34 1440 18V120H0Z"/><path class="e-caf" d="M0 58C210 38 380 74 620 60S1010 36 1190 56 1370 66 1440 50V120H0Z"/><path class="e-agu" d="M0 90C230 74 420 106 660 92S1040 70 1210 88 1380 96 1440 84V120H0Z"/></svg>
+  <div class="pie-in">
+    <div class="pie-marca"><img src="img/logo-claro.svg" width="371" height="86" alt="INGEOTOL" loading="lazy"><p>Hecho con esmero, desde el suelo.</p></div>
+    <address>
+      <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Carrera%208%20Sur%20%2350-03%2C%20Ibagu%C3%A9%2C%20Tolima" target="_blank" rel="noopener noreferrer">Cra. 8 Sur No. 50-03, Oficina 5<br>Ibagué, Tolima</a></p>
+      <p><a href="https://wa.me/573043384240" target="_blank" rel="noopener noreferrer">WhatsApp 304 338 4240</a><br><a href="tel:+573013710504">Celular 301 371 0504</a><br><a href="tel:+576085159784">Fijo (608) 515 9784</a><br><a href="mailto:ingeotol@gmail.com">ingeotol@gmail.com</a></p>
+    </address>
+    <nav aria-label="Legal">
+      <a href="legal.html#terminos">Términos de uso</a>
+      <a href="legal.html#datos">Datos personales</a>
+      <a href="legal.html#cookies">Cookies</a>
+      <a href="legal.html#aviso">Aviso legal</a>
+    </nav>
+  </div>
+  <p class="pie-fin">INGEOTOL S.A.S. Ingeniería Geotécnica del Tolima. NIT 901.035.664-1</p>
+</footer>
+<aside class="aviso" aria-label="Aviso de privacidad" hidden>
+  <p>Esta página no usa cookies de rastreo. Solo guarda en su navegador sus preferencias. <a href="legal.html#cookies">Ver política</a></p>
+  <button class="boton" type="button">Entendido</button>
+</aside>
+</body>
+</html>

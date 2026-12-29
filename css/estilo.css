@@ -1,0 +1,214 @@
+/* INGEOTOL. Radios: botones en píldora, superficies e imágenes 14px, campos 10px. Acento único: verde del logo.
+   Capas: barra 20, aviso 30, salto 40. */
+@font-face { font-family: Plex; src: url(../fuentes/plex-sans.woff2) format('woff2'); font-weight: 100 700; font-stretch: 85% 100%; font-display: swap }
+:root {
+  --noche: #0a1d24; --hondo: #0e2730; --pet: #183b4a; --tinta: #183b4a; --tinta2: #48626d; --crema: #f6efe3; --papel: #fdfaf4; --arena: #ece2d0; --linea: #d8ccb7;
+  --verde: #74a83f; --verdeo: #5f8f31; --caf: #9a5f34; --agu: #2479a0; --enlace: #1b6386; --error: #a63a22;
+  --r: 14px; --ancho: 1240px; --pad: clamp(20px, 5vw, 64px); --aire: clamp(64px, 8vw, 116px); --sal: cubic-bezier(.2, .8, .2, 1);
+}
+*, ::before, ::after { box-sizing: border-box }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; -webkit-text-size-adjust: 100% }
+body { margin: 0; background: var(--crema); color: var(--tinta); font: 400 1.0625rem/1.6 Plex, 'Segoe UI', system-ui, sans-serif; overflow-x: hidden }
+h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset { margin: 0; padding: 0; border: 0 }
+h1, h2 { font-weight: 600; letter-spacing: -.022em; line-height: 1.06; text-wrap: balance }
+h1 { font-size: clamp(2.45rem, 4.6vw, 4.1rem) }
+h2 { font-size: clamp(2rem, 3.7vw, 3.15rem); max-width: 18ch }
+h3 { font-size: 1.1875rem; line-height: 1.3; font-weight: 600; letter-spacing: -.008em }
+p { text-wrap: pretty }
+img, svg { display: block; max-width: 100% } img { height: auto }
+a { color: var(--enlace); text-underline-offset: .2em; text-decoration-thickness: 1px }
+:focus-visible { outline: 3px solid var(--verde); outline-offset: 3px; border-radius: 6px }
+.lead { font-size: 1.1875rem; line-height: 1.55; color: var(--tinta2); max-width: 54ch; margin-top: 18px }
+.nota { font-size: .9375rem; line-height: 1.55; color: var(--tinta2); max-width: 62ch }
+.franja { max-width: calc(var(--ancho) + 2 * var(--pad)); margin-inline: auto; padding: var(--aire) var(--pad) }
+.areas, .obras { padding-top: 0 }
+[hidden] { display: none !important }
+.sr, .salto:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+.salto:focus { position: fixed; z-index: 40; top: 12px; left: 12px; background: var(--papel); padding: 10px 18px; border-radius: 999px }
+.tramas { position: absolute }
+.ic { width: 1.25em; height: 1.25em; fill: currentColor; flex: none }
+.enmarcada body > * { display: none }
+
+/* Botones */
+.boton { display: inline-flex; align-items: center; justify-content: center; gap: .55em; min-height: 48px; padding: 0 26px; border: 0; border-radius: 999px; background: var(--verde); color: var(--noche); font: 600 1rem/1 Plex, 'Segoe UI', sans-serif; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background .25s, transform .25s var(--sal), box-shadow .25s }
+.boton:hover { background: #86bb50 } .boton:active { transform: scale(.975) }
+.boton.linea { background: none; color: var(--crema); box-shadow: inset 0 0 0 1.5px rgba(246, 239, 227, .55) } .boton.linea:hover { box-shadow: inset 0 0 0 1.5px var(--crema); background: rgba(246, 239, 227, .08) }
+.boton.oscuro { background: var(--pet); color: var(--crema) } .boton.oscuro:hover { background: #245064 }
+.botones { display: flex; flex-wrap: wrap; gap: 12px }
+.enlace { display: inline-flex; align-items: center; gap: .5em; font-weight: 600; min-height: 44px }
+
+/* Barra */
+.barra { position: sticky; top: 0; z-index: 20; background: var(--hondo); color: var(--crema) }
+.barra-in { max-width: calc(var(--ancho) + 2 * var(--pad)); margin: auto; padding: 0 var(--pad); height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 24px }
+.marca img { height: 38px; width: auto }
+.menu { display: flex; align-items: center; gap: clamp(16px, 2.2vw, 32px) }
+.menu a:not(.boton) { color: var(--crema); text-decoration: none; padding: 12px 0; font-weight: 500; background: linear-gradient(var(--verde), var(--verde)) 0 calc(100% - 8px) / 0 2px no-repeat; transition: background-size .35s var(--sal) }
+.menu a:not(.boton):hover, .menu a[aria-current] { background-size: 100% 2px }
+.menu .boton { min-height: 42px; padding: 0 20px }
+.menu-boton { display: none; background: none; border: 0; color: inherit; width: 48px; height: 48px; font-size: 1.35rem; place-items: center; margin-right: -12px; cursor: pointer }
+
+/* Portada */
+.hero { background: radial-gradient(120% 95% at 72% 38%, #1d4757 0, #123340 42%, var(--noche) 100%); color: var(--crema); position: relative; overflow: hidden }
+.hero-in { max-width: calc(var(--ancho) + 2 * var(--pad)); margin: auto; padding: clamp(28px, 4vw, 56px) var(--pad) clamp(90px, 11vw, 160px); min-height: min(calc(100dvh - 70px), 900px); display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); align-items: center; gap: clamp(24px, 4vw, 64px) }
+.hero-t p { font-size: clamp(1.125rem, 1.45vw, 1.3125rem); line-height: 1.5; max-width: 34ch; margin: 22px 0 34px; color: #d9dfd9 }
+.estratos { position: absolute; left: 0; bottom: -1px; width: 100%; height: clamp(70px, 10vw, 150px) }
+.e-ver { fill: var(--verde) } .e-caf { fill: var(--caf) } .e-agu { fill: var(--agu) } .e-pap { fill: var(--crema) }
+
+/* Mapa */
+.mapa { position: relative; user-select: none }
+.mapa svg { width: 100%; height: auto; max-height: min(74dvh, 690px); overflow: visible; touch-action: manipulation }
+.mapa .m { fill: #74a83f; stroke: #dfe8c6; stroke-width: .7; stroke-linejoin: round; cursor: pointer; transition: fill .2s }
+.mapa .m0 { fill: #6b9a3c } .mapa .m:hover { fill: #82b64c }
+.mapa circle { fill: #fdf8ec; pointer-events: none; transition: opacity .3s, fill .3s }
+.mapa circle.no { opacity: .1 }
+.alza { pointer-events: none } .alza .t { fill: #9fcb6b; stroke: #fdf8ec; stroke-width: 1.4; stroke-linejoin: round } .alza circle { fill: var(--hondo) }
+.pieza { transform: translateY(-11px); animation: alza .28s var(--sal) }
+.globo { position: absolute; left: 0; top: 0; transform: translate(-50%, calc(-100% - 18px)); background: var(--papel); color: var(--tinta); font-size: .9375rem; font-weight: 600; line-height: 1.3; padding: 8px 14px; border-radius: 10px; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .15s; box-shadow: 0 10px 28px rgba(10, 29, 36, .28) } .globo.ve { opacity: 1 }
+
+/* Nevado */
+.nevado { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(32px, 6vw, 96px); align-items: start }
+.nevado-t { position: sticky; top: 118px }
+.cifras { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 32px; margin: 44px 0 36px }
+.cifras div { display: flex; flex-direction: column-reverse; justify-content: flex-end; border-left: 3px solid var(--verde); padding-left: 16px }
+.cifras dd { color: var(--tinta2); font-size: 1rem } .cifras b { display: block; color: var(--tinta); font-size: clamp(2.1rem, 3.3vw, 2.9rem); line-height: 1.05; letter-spacing: -.02em; font-weight: 600; font-variant-numeric: tabular-nums }
+.cifras dt { font-size: 1rem; line-height: 1.35 }
+.nevado-g svg { width: 100%; height: auto; border-radius: var(--r) }
+.nevado-g text { font: 600 23px Plex, 'Segoe UI', sans-serif; fill: var(--tinta) }
+.nevado-g figcaption { font-size: .875rem; line-height: 1.5; color: var(--tinta2); margin-top: 14px }
+
+/* Áreas */
+.areas-in { display: grid; grid-template-columns: minmax(270px, .9fr) minmax(0, 1.4fr) minmax(250px, .8fr); gap: clamp(20px, 3vw, 48px); align-items: center } .areas-i h2 { margin-bottom: 34px }
+.areas-l { display: grid; justify-items: start }
+.areas-l button { background: none; border: 0; padding: 10px 0; color: #6a7f87; font: 600 clamp(1.25rem, 1.75vw, 1.5625rem)/1.25 Plex, 'Segoe UI', sans-serif; letter-spacing: -.012em; cursor: pointer; text-align: left; transition: color .2s, transform .35s var(--sal) }
+.areas-l button:hover { color: var(--tinta) } .areas-l button[aria-selected=true] { color: var(--tinta); transform: translateX(12px); box-shadow: -12px 0 0 var(--crema), -15px 0 0 var(--verde) }
+.areas-e svg { width: 100%; height: auto; max-height: 600px }
+.areas-d h3 { font-size: 1.5rem; line-height: 1.2; letter-spacing: -.015em } .areas-d > p { color: var(--tinta2); margin: 10px 0 20px }
+.areas-d ul, .cot-guia ul { list-style: none; display: grid; gap: 10px } .areas-d li, .cot-guia li { padding-left: 22px; position: relative } .areas-d li::before, .cot-guia li::before { content: ''; position: absolute; left: 0; top: .72em; width: 11px; height: 3px; border-radius: 2px; background: var(--verde) }
+
+/* Obras */
+.obras-g { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 44px 28px; margin: 40px 0 44px }
+.obras-g figure:nth-child(1) { grid-column: span 7 } .obras-g figure:nth-child(2) { grid-column: span 5; align-self: end } .obras-g figure:nth-child(3) { grid-column: span 5 } .obras-g figure:nth-child(4) { grid-column: span 7 }
+.obras-g img { width: 100%; border-radius: var(--r); object-fit: cover } .obras-g figure:nth-child(1) img, .obras-g figure:nth-child(4) img { aspect-ratio: 16 / 10 } .obras-g figure:nth-child(2) img, .obras-g figure:nth-child(3) img { aspect-ratio: 5 / 4 }
+.obras-g figcaption { margin-top: 16px } .obras-g figcaption p { color: var(--tinta2); margin-top: 6px; max-width: 52ch }
+
+/* Laboratorio */
+.lab { max-width: none; padding-inline: 0; background: var(--arena) }
+.lab-t { max-width: calc(var(--ancho) + 2 * var(--pad)); margin: auto; padding: 0 var(--pad) }
+.lab-f { list-style: none; display: flex; gap: 28px; overflow-x: auto; scroll-snap-type: x proximity; margin-top: 40px; padding: 4px max(var(--pad), calc((100vw - var(--ancho)) / 2)) 18px; scrollbar-width: thin; scrollbar-color: var(--caf) transparent }
+.lab-f li { flex: none; scroll-snap-align: center; width: min-content } .lab-f img { height: clamp(250px, 32vw, 400px); width: auto; max-width: none; border-radius: var(--r) } .lab-f h3 { margin-top: 16px } .lab-f p { color: var(--tinta2); max-width: 34ch; margin-top: 4px }
+
+/* Perfilio */
+.perfilio-in { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(24px, 5vw, 80px); align-items: center }
+.perfilio-f svg { width: 100%; height: auto; max-height: 560px; overflow: visible }
+.globo-habla { position: relative; background: var(--papel); border-radius: var(--r); padding: 24px 28px; margin: 30px 0 22px; font-size: 1.25rem; line-height: 1.5; min-height: 8.2em; display: grid; align-items: center; box-shadow: 0 18px 40px -22px rgba(24, 59, 74, .4) }
+.globo-habla::before { content: ''; position: absolute; left: -17px; top: 50%; border: 10px solid transparent; border-right-color: var(--papel); border-left: 0; margin-top: -10px; border-width: 10px 18px 10px 0 }
+.preguntas { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px }
+.preguntas button, .cot-tipos span, .ficha-b { display: inline-flex; align-items: center; min-height: 44px; background: none; border: 0; box-shadow: inset 0 0 0 1.5px #a9b6b6; border-radius: 999px; padding: 8px 18px; color: var(--tinta); font: 500 1rem/1.25 Plex, 'Segoe UI', sans-serif; text-align: left; cursor: pointer; transition: background .2s, box-shadow .2s, color .2s }
+.preguntas button:hover, .cot-tipos label:hover span, .ficha-b:hover { box-shadow: inset 0 0 0 1.5px var(--pet) } .preguntas button[aria-pressed=true], .cot-tipos input:checked + span, .ficha-b[aria-pressed=true] { background: var(--pet); color: var(--crema); box-shadow: none }
+
+/* Nosotros */
+.nosotros-i { width: 100%; height: clamp(260px, 42vw, 560px); object-fit: cover; object-position: 50% 62% }
+.nosotros-in { max-width: calc(var(--ancho) + 2 * var(--pad)); margin: auto; padding: clamp(48px, 6vw, 84px) var(--pad) 0; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(260px, .7fr); gap: clamp(32px, 7vw, 110px) }
+.nosotros h2 { max-width: 17ch } .nosotros-in p + p, .nosotros h2 + p { margin-top: 20px } .nosotros-in > div:first-child p { max-width: 62ch }
+.sede { align-self: end; display: grid; justify-items: start; border-left: 3px solid var(--verde); padding-left: 24px } .sede p { margin: 6px 0 10px }
+
+/* Cotizar */
+.cot { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 36px clamp(32px, 6vw, 90px); margin-top: 36px }
+.cot-tipos { grid-column: 1 / -1 } .cot-tipos legend, .campo label { font-weight: 600; margin-bottom: 8px; display: block } .cot-tipos div { display: flex; flex-wrap: wrap; gap: 10px }
+.cot-tipos input { position: absolute; opacity: 0; width: 1px; height: 1px } .cot-tipos input:focus-visible + span { outline: 3px solid var(--verde); outline-offset: 3px }
+.cot-guia { display: grid; gap: 30px; align-content: start; align-self: start; background: var(--arena); border-radius: var(--r); padding: clamp(24px, 3vw, 38px) } .cot-guia h3 { margin-bottom: 14px }
+.cot-datos { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-content: start } .ancho { grid-column: 1 / -1 }
+.campo input, .campo select, .campo textarea { width: 100%; min-height: 50px; padding: 12px 14px; border: 1.5px solid #8b9a9c; border-radius: 10px; background: var(--papel); color: var(--tinta); font: 400 1rem/1.4 Plex, 'Segoe UI', sans-serif } .campo textarea { resize: vertical }
+.campo :is(input, select, textarea):focus { outline: 3px solid var(--verde); outline-offset: 1px; border-color: var(--pet) } .campo [aria-invalid=true] { border-color: var(--error) }
+.error { display: block; color: var(--error); font-size: .9375rem; margin-top: 6px } .ayuda { display: block; color: var(--tinta2); font-size: .9375rem; margin-top: 6px }
+
+/* Pie y aviso */
+.pie { position: relative; background: var(--hondo); color: #d9dfd9; margin-top: clamp(24px, 4vw, 56px) } .pie .estratos { bottom: auto; top: 0; transform: translateY(calc(2px - 100%)); height: clamp(48px, 7vw, 100px) } .pie .e-agu { fill: var(--hondo) } .pie { margin-top: clamp(96px, 12vw, 180px) }
+.pie-in { max-width: calc(var(--ancho) + 2 * var(--pad)); margin: auto; padding: 56px var(--pad) 40px; display: grid; grid-template-columns: 1.3fr 1.4fr auto; gap: 40px } .pie-marca img { height: 46px; width: auto } .pie-marca p { margin-top: 16px }
+.pie address { font-style: normal; display: grid; grid-template-columns: auto auto; gap: 24px 40px; justify-content: start } .pie a { color: var(--crema); text-decoration-color: rgba(246, 239, 227, .35); display: inline-block; padding: 4px 0 } .pie a:hover { text-decoration-color: currentColor } .pie nav { display: grid; justify-items: start; align-content: start }
+.pie-fin { max-width: calc(var(--ancho) + 2 * var(--pad)); margin: auto; padding: 0 var(--pad) 32px; font-size: .9375rem; color: #a9b9bb }
+.aviso { position: fixed; z-index: 30; left: 16px; bottom: 16px; width: min(400px, calc(100vw - 32px)); background: var(--papel); border-radius: var(--r); padding: 18px 20px; display: grid; gap: 14px; justify-items: start; font-size: .9375rem; line-height: 1.5; box-shadow: 0 20px 50px -12px rgba(10, 29, 36, .45) } .aviso[hidden] { display: none } .aviso .boton { min-height: 44px }
+
+/* Movimiento: el bloque se arma por capas, los estudios caen en orden de año y las piezas aparecen al llegar a ellas */
+@media (prefers-reduced-motion: no-preference) {
+  .mapa .c3, .mapa .c2, .mapa .c1 { animation: capa .9s var(--sal) both } .mapa .c2 { animation-delay: .16s } .mapa .c1 { animation-delay: .32s }
+  .mapa .pts circle { animation: cae .5s var(--sal) var(--d) both }
+  .hero-t > * { animation: entra .8s var(--sal) both } .hero-t > :nth-child(2) { animation-delay: .1s } .hero-t > :nth-child(3) { animation-delay: .2s }
+  .escena .sube { animation: sube .6s var(--sal) both } .escena .s1 { animation-delay: .1s } .escena .s2 { animation-delay: .2s } .escena .s3 { animation-delay: .3s } .escena .vuela { animation: vuela 3.4s ease-in-out infinite alternate }
+  .ve-a { opacity: 0; transform: translateY(26px); transition: opacity .8s, transform .9s var(--sal) } .ve-a.visto { opacity: 1; transform: none }
+  .pf-parpado { animation: parpado 5.2s infinite } .habla .pf-cabeza { animation: habla .34s ease-in-out infinite alternate } .pf-flor { animation: flor 4s ease-in-out infinite alternate }
+  @supports (animation-timeline: view()) { .hoyo { transform-box: fill-box; transform-origin: 50% 0; animation: baja linear both; animation-timeline: --nevado; animation-range: contain -20% contain 95% } .nevado-g { view-timeline: --nevado } }
+}
+@keyframes capa { from { opacity: 0; transform: translateY(-46px) } } @keyframes cae { from { opacity: 0; transform: translateY(-26px) } } @keyframes entra { from { opacity: 0; transform: translateY(18px) } } @keyframes sube { from { opacity: 0; transform: translateY(22px) } }
+@keyframes alza { from { transform: none } } @keyframes vuela { to { transform: translateY(-7px) } } @keyframes baja { from { transform: scaleY(.02) } } @keyframes habla { to { transform: translateY(-4.5px) } } @keyframes flor { from { transform: rotate(-5deg) } to { transform: rotate(5deg) } }
+@keyframes parpado { 0%, 94%, 100% { transform: none } 97% { transform: translateY(11px) } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
+
+/* Pantallas medianas y celular */
+@media (max-width: 1020px) {
+  .areas-in { grid-template-columns: 1fr 1fr } .areas-i { grid-column: 1 / -1; min-width: 0 } .areas-i h2 { margin-bottom: 18px } .areas-l { display: flex; gap: 6px 22px; overflow-x: auto; scrollbar-width: none; padding: 6px var(--pad); margin-inline: calc(-1 * var(--pad)) } .areas-l button { white-space: nowrap; font-size: 1.1875rem } .areas-l button[aria-selected=true] { transform: none; box-shadow: 0 -3px 0 var(--verde) inset }
+  .pie-in { grid-template-columns: 1fr 1fr } .pie address { grid-column: 1 / -1; grid-row: 2 }
+}
+@media (max-width: 860px) {
+  .menu-boton { display: grid } .menu { position: absolute; left: 0; right: 0; top: 100%; background: var(--hondo); display: none; flex-direction: column; align-items: stretch; gap: 0; padding: 8px var(--pad) 24px; box-shadow: 0 24px 40px rgba(10, 29, 36, .4) } .menu.abierto { display: flex } .menu a:not(.boton) { padding: 14px 0; font-size: 1.1875rem; background: none } .menu .boton { margin-top: 12px; min-height: 48px }
+  .hero-in, .nevado, .perfilio-in, .nosotros-in, .cot { grid-template-columns: minmax(0, 1fr) } .hero-in { min-height: 0; padding-top: 40px; gap: 26px } .mapa svg { max-height: 66dvh } .nevado-t { position: static }
+  .perfilio-f { order: 2 } .perfilio-f svg { max-height: 380px } .globo-habla::before { left: 50%; top: auto; bottom: -17px; margin: 0 0 0 -10px; border-width: 18px 10px 0; border-color: var(--papel) transparent transparent; display: none }
+  .obras-g { grid-template-columns: minmax(0, 1fr); gap: 36px } .obras-g figure:nth-child(n) { grid-column: auto } .obras-g figure:nth-child(n) img { aspect-ratio: 4 / 3 }
+}
+@media (max-width: 620px) {
+  .areas-in { grid-template-columns: minmax(0, 1fr) } .areas-e { margin-top: -44px } .areas-e svg { max-height: 400px } .cot-datos { grid-template-columns: minmax(0, 1fr) } .pie-in { grid-template-columns: 1fr } .pie address { grid-row: auto; grid-template-columns: 1fr } .hero .botones .boton, .cot .botones .boton { flex: 1 1 auto }
+}
+
+/* Proyectos */
+.mapon { background: radial-gradient(110% 90% at 68% 40%, #1d4757 0, #123340 44%, var(--noche) 100%); color: var(--crema) }
+.mapon-in { max-width: calc(var(--ancho) + 2 * var(--pad)); margin: auto; padding: 44px var(--pad) 56px; display: grid; grid-template-columns: minmax(300px, 400px) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 30px clamp(24px, 5vw, 80px) }
+.mapon-t p { margin-top: 16px; color: #d9dfd9; max-width: 40ch } .mapon h1 { font-size: clamp(2.1rem, 3vw, 2.7rem) } .mapon-m { grid-column: 2; grid-row: 1 / 3; position: relative; align-self: center } .mapon .mapa svg { max-height: 800px }
+.filtros { display: grid; gap: 24px; align-content: start } .filtros h2, .filtros label { font-size: 1rem; font-weight: 600; letter-spacing: 0; line-height: 1.4; margin-bottom: 8px; max-width: none }
+.barras { display: grid } .barras button { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; min-height: 40px; padding: 4px 0 8px; background: none; border: 0; color: #d9dfd9; font: 400 1rem/1.3 Plex, 'Segoe UI', sans-serif; text-align: left; cursor: pointer }
+.barras b { font-weight: 600; font-variant-numeric: tabular-nums } .barras i { position: absolute; left: 0; bottom: 3px; height: 3px; border-radius: 0 2px 2px 0; background: #7d959c; transition: width .5s var(--sal), background .2s } .barras button:hover { color: var(--crema) } .barras button:hover i { background: var(--crema) } .barras [aria-pressed=true] { color: var(--crema); font-weight: 600 } .barras [aria-pressed=true] i { background: var(--verde) }
+.mapon .campo select { background: var(--hondo); color: var(--crema); border-color: #7d959c }
+.anios { display: flex; flex-wrap: wrap; gap: 8px } .mapon .ficha-b { color: var(--crema); box-shadow: inset 0 0 0 1.5px #7d959c; padding: 8px 15px } .mapon .ficha-b[aria-pressed=true] { background: var(--verde); color: var(--noche); font-weight: 600 }
+.ficha:empty { display: none } .ficha { position: absolute; left: 0; top: 0; width: min(270px, 60%); background: var(--papel); color: var(--tinta); border-radius: var(--r); padding: 20px 22px; box-shadow: 0 20px 50px -14px rgba(0, 0, 0, .5) } .ficha h3 { font-size: 1.5rem; line-height: 1.15 } .ficha > p { color: var(--tinta2); margin-top: 4px } .ficha ul { list-style: none; margin-top: 14px; display: grid; gap: 8px } .ficha li { display: flex; justify-content: space-between; gap: 12px; line-height: 1.35 } .ficha li b { font-weight: 600 }
+.enlace-b { background: none; border: 0; padding: 0; min-height: 44px; margin-top: 8px; color: var(--enlace); font: 600 1rem Plex, 'Segoe UI', sans-serif; text-decoration: underline; text-underline-offset: .2em; cursor: pointer }
+.apenas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(32px, 6vw, 96px); align-items: start } .apenas-in p + p { margin-top: 18px; max-width: 56ch }
+.tabla-in { overflow: auto; max-height: 430px; background: var(--papel); border-radius: var(--r); padding: 0 26px 12px; scrollbar-width: thin } table { border-collapse: collapse; width: 100% } th, td { text-align: left; padding: 9px 18px 9px 0; border-bottom: 1px solid var(--linea); font-weight: 400 } thead th { font-weight: 600; position: sticky; top: 0; background: var(--papel); padding-top: 18px } tbody tr:last-child > * { border: 0 } td:nth-child(2) { font-variant-numeric: tabular-nums }
+.casos { background: var(--arena) } .casos-in { display: grid; grid-template-columns: minmax(250px, 330px) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); margin: 40px 0 26px; align-items: start }
+.casos-l { display: grid; gap: 2px } .casos-l button { display: grid; gap: 2px; text-align: left; background: none; border: 0; border-radius: 10px; padding: 11px 16px; color: var(--tinta); font: 600 1.0625rem/1.3 Plex, 'Segoe UI', sans-serif; cursor: pointer; transition: background .2s } .casos-l small { font-weight: 400; font-size: .9375rem; color: var(--tinta2) } .casos-l button:hover { background: #e2d6c0 } .casos-l [aria-selected=true], .casos-l [aria-selected=true]:hover { background: var(--pet); color: var(--crema) } .casos-l [aria-selected=true] small { color: #c3d0d0 }
+.caso { background: var(--papel); border-radius: var(--r); padding: clamp(22px, 3vw, 40px); display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 30px clamp(24px, 3.4vw, 48px); position: sticky; top: 94px }
+.log { display: flex; flex-direction: column; min-height: 440px } .log-c { flex: 1 0 58px; display: grid; grid-template-columns: 76px 1fr; gap: 14px; align-items: center; font-size: .9375rem; line-height: 1.3 } .log-s { position: relative; height: 100%; overflow: hidden } .log-s svg { position: absolute; inset: 0 } .log-s::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10, 29, 36, .34), rgba(255, 255, 255, .22) 34%, transparent 58%, rgba(10, 29, 36, .4)) } .log-c + .log-c .log-s { border-top: 2px solid var(--papel) } .log-c:first-child .log-s { border-radius: 38px 38px 0 0 / 9px 9px 0 0 } .log-c:last-child .log-s { border-radius: 0 0 38px 38px / 9px 9px 0 0 }
+.caso h3 { font-size: clamp(1.5rem, 2.2vw, 1.95rem); line-height: 1.14; letter-spacing: -.018em; text-wrap: balance } .caso-l { color: var(--tinta2); margin: 8px 0 20px } .caso h4 { margin: 18px 0 3px; font-size: 1.0625rem } .caso-t > p { max-width: 58ch } .caso dl { display: flex; flex-wrap: wrap; gap: 14px 40px; margin-top: 24px } .caso dt { color: var(--tinta2); font-size: .9375rem } .caso dd { font-weight: 600; font-size: 1.1875rem }
+.caso-v { grid-column: 1 / -1; display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 26px; align-items: center } .caso-p svg { width: 100%; height: auto } .caso-v .globo-habla { margin: 0; min-height: 0; background: var(--crema); box-shadow: none } .caso-v .globo-habla::before { border-right-color: var(--crema) }
+@media (prefers-reduced-motion: no-preference) { .log-c { animation: capa .5s var(--sal) both } .log-c:nth-child(2) { animation-delay: .08s } .log-c:nth-child(3) { animation-delay: .16s } .log-c:nth-child(4) { animation-delay: .24s } }
+@media (max-width: 1020px) { .casos-in { grid-template-columns: minmax(0, 1fr) } .casos-l { display: flex; overflow-x: auto; gap: 8px; margin-inline: calc(-1 * var(--pad)); padding: 4px var(--pad) 12px; scrollbar-width: thin } .casos-l button { flex: 0 0 250px; align-content: start; background: #e2d6c0 } .caso { position: static } }
+@media (max-width: 860px) { .apenas { grid-template-columns: minmax(0, 1fr) } .mapon-in { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; padding-top: 34px } .mapon-m { grid-column: 1; grid-row: auto } .ficha { position: static; width: 100%; margin-top: 18px } }
+@media (max-width: 620px) { .caso { grid-template-columns: minmax(0, 1fr) } .log { min-height: 300px } .caso-v { grid-template-columns: 96px minmax(0, 1fr); gap: 16px } .caso-v .globo-habla { font-size: 1.0625rem; padding: 16px 18px } }
+
+/* Aprender */
+.aula { position: relative; background: radial-gradient(110% 120% at 76% 60%, #1d4757 0, #123340 44%, var(--noche) 100%); color: var(--crema); overflow: hidden }
+.aula-in { max-width: calc(var(--ancho) + 2 * var(--pad)); margin: auto; padding: 40px var(--pad) clamp(52px, 7.4vw, 104px); display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 40px; align-items: center; position: relative; z-index: 1 }
+.aula-t p { font-size: clamp(1.125rem, 1.45vw, 1.3125rem); line-height: 1.5; max-width: 38ch; margin-top: 20px; color: #d9dfd9 } .aula-p svg { height: min(400px, 48dvh); width: auto; margin: 0 auto; overflow: visible }
+.lec-in { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: clamp(24px, 4vw, 60px); align-items: start; margin-bottom: 26px }
+.capas { position: sticky; top: 100px; display: grid } .capas button { display: grid; grid-template-columns: 84px 1fr; gap: 20px; align-items: center; min-height: 84px; padding: 0; background: none; border: 0; text-align: left; color: var(--tinta2); font: 500 1.125rem/1.25 Plex, 'Segoe UI', sans-serif; cursor: pointer; transition: color .2s }
+.capas .log-s { display: block; height: 100%; transition: transform .45s var(--sal) } .capas button + button .log-s { border-top: 2px solid var(--crema) } .capas button:first-child .log-s { border-radius: 42px 42px 0 0 / 10px 10px 0 0 } .capas button:last-child .log-s { border-radius: 0 0 42px 42px / 0 0 10px 10px }
+.capas button:hover { color: var(--tinta) } .capas button:hover .log-s { transform: translateX(6px) } .capas [aria-selected=true] { color: var(--tinta); font-weight: 600 } .capas [aria-selected=true] .log-s { transform: translateX(16px) }
+.capas button > span:last-child { transition: transform .45s var(--sal) } .capas [aria-selected=true] > span:last-child { transform: translateX(14px) }
+.leccion { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 36px clamp(24px, 3.4vw, 52px); align-items: start }
+.sim { grid-column: 1 / -1; background: var(--papel); border-radius: var(--r); overflow: hidden } .sim svg { width: 100%; height: auto } .sim-l > svg { max-height: 62dvh; background: #e6eeec } .sim text { font-family: Plex, 'Segoe UI', sans-serif }
+.sim-m { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; padding: 20px 24px; min-height: 96px } .grupo, .nivel-b { display: flex; flex-wrap: wrap; gap: 8px } .rango { flex: 1 1 250px; display: grid; gap: 4px; font-weight: 600 } .rango input { width: 100%; height: 28px; margin: 0; accent-color: var(--verdeo); cursor: pointer } .extremos { display: flex; justify-content: space-between; font-weight: 400; font-size: .9375rem; color: var(--tinta2) }
+.lec-t h2 { font-size: clamp(1.6rem, 2.5vw, 2.15rem); line-height: 1.12; max-width: 20ch } .nivel-b { margin: 18px 0 16px } .lec-t p { max-width: 60ch } .lec-t h3 { margin: 22px 0 4px; font-size: 1.0625rem } .lec-t .nota { margin-top: 12px }
+.lec-v { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 24px; align-items: center; position: sticky; top: 100px } .lec-v .globo-habla { margin: 0; min-height: 7.4em; font-size: 1.125rem; padding: 20px 22px }
+.todo, .hueco-l, .raices, .arboles, .drenes, .pilas, .grietas { opacity: 0; transition: opacity .5s } .visto .todo, .cayo .hueco-l, .con-z .raices, .con-z .arboles, .con-d .drenes, .con-p .pilas, .roto .grietas { opacity: 1 } .todo { transition-duration: 1.2s }
+.masa { transform-origin: 395px 60px; transition: transform 1.3s cubic-bezier(.55, 0, .35, 1) } .cayo .masa { transform: rotate(-10deg) translate(8px, 13px) }
+.leyenda { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: .9375rem; color: var(--tinta2) } .leyenda span { display: inline-flex; align-items: center; gap: 8px } .leyenda i { width: 12px; height: 12px; border-radius: 50%; box-shadow: 0 0 0 2px var(--hondo) }
+.glosario { background: var(--arena) } .glo { columns: 2; column-gap: clamp(32px, 6vw, 90px); margin-top: 34px } .glo details { break-inside: avoid; border-bottom: 1px solid #cdbfa6 } .glo summary { cursor: pointer; font-weight: 600; font-size: 1.125rem; padding: 14px 0; list-style: none; display: flex; justify-content: space-between } .glo summary::-webkit-details-marker { display: none } .glo summary::after { content: ''; width: 9px; height: 9px; border: solid var(--tinta2); border-width: 0 2px 2px 0; transform: rotate(45deg); margin: 6px 6px 0 16px; transition: transform .25s } .glo [open] summary::after { transform: rotate(225deg) translate(-3px, -3px) } .glo p { color: var(--tinta2); padding-bottom: 18px; max-width: 52ch }
+.tema .boton { margin-top: 28px } .perdido { min-height: 62dvh; display: grid; grid-template-columns: minmax(180px, 320px) minmax(0, 1fr); gap: clamp(28px, 6vw, 90px); align-items: center } .perdido svg { width: 100%; height: auto } .perdido .boton { margin-top: 28px } .sin-js { background: #f0c65a; color: var(--noche); padding: 14px var(--pad) }
+@media (prefers-reduced-motion: no-preference) { .mazo { transform-origin: 24px 24px } .pega .mazo { animation: mazo .34s cubic-bezier(.6, 0, 1, .6) both } } @keyframes mazo { from { transform: rotate(-64deg) } }
+
+/* Legal */
+.legal { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: clamp(28px, 6vw, 96px); align-items: start } .legal-n { position: sticky; top: 100px; display: grid; justify-items: start; border-left: 3px solid var(--verde); padding-left: 20px } .legal-n a { padding: 9px 0; font-weight: 500 }
+.legal-t { max-width: 70ch } .legal-t section { margin-top: 64px; scroll-margin-top: 100px } .legal-t h2 { font-size: clamp(1.7rem, 2.6vw, 2.2rem); margin-bottom: 6px } .legal-t h3 { margin: 26px 0 6px } .legal-t ul { padding-left: 1.2em; display: grid; gap: 6px }
+.acepto label { display: grid; grid-template-columns: 24px 1fr; gap: 12px; font-weight: 400; margin: 0; cursor: pointer } .campo.acepto input { width: 24px; min-height: 0; height: 24px; margin: 1px 0 0; padding: 0; accent-color: var(--pet) }
+
+@media (max-width: 1020px) { .lec-in { grid-template-columns: minmax(0, 1fr) } .capas { position: static; display: flex; overflow-x: auto; gap: 0; margin-inline: calc(-1 * var(--pad)); padding: 4px var(--pad) 12px; scrollbar-width: thin } .capas button { flex: 0 0 148px; grid-template-columns: 1fr; grid-template-rows: 46px auto; gap: 10px; align-items: start; min-height: 0; padding-right: 12px; font-size: 1rem } .capas button .log-s { width: calc(100% + 12px) } .capas button + button .log-s { border-top: 0; border-left: 2px solid var(--crema) } .capas button:first-child .log-s { border-radius: 10px 0 0 10px / 23px 0 0 23px } .capas button:last-child .log-s { border-radius: 0 10px 10px 0 / 0 23px 23px 0 } .capas button:hover .log-s { transform: none } .capas [aria-selected=true] .log-s, .capas [aria-selected=true]:hover .log-s { transform: translateY(6px) } .capas [aria-selected=true] > span:last-child { transform: none } }
+@media (max-width: 860px) { .leccion, .legal { grid-template-columns: minmax(0, 1fr) } .lec-v { position: static; order: -1 } .sim { order: -2 } .aula-in { grid-template-columns: minmax(0, 1fr); gap: 12px } .aula-p svg { height: 250px } .legal-n { position: static } .glo { columns: 1 } .perdido { grid-template-columns: minmax(0, 1fr) } .perdido svg { max-width: 220px } }
+@media (max-width: 620px) { .lec-v { grid-template-columns: 92px minmax(0, 1fr); gap: 16px } .lec-v .globo-habla { font-size: 1.0625rem; padding: 14px 16px } .sim-m { padding: 18px } .sim-m .boton { flex: 1 1 auto } .sim text { font-size: 25px } .sim .notas g { transform-box: fill-box; transform-origin: 0 50%; transform: scale(1.45) } .sim .notas text { font-size: 17px } }
