@@ -1,22 +1,24 @@
-/* Recorrido de la calle a la roca: el avance de la página mueve la cámara del video. */
+/* Recorrido de la calle a la roca: corre solo, se detiene en cada capa para dejar leer y vuelve a empezar. Cualquier parada se puede tocar. */
 (() => {
-  const s = $('.descenso'), v = $('video', s), P = $$('.paso', s), titulo = $('.titular', s), hondo = $('.hondo b', s), aguja = $('.hondo', s), CPS = 24;
-  if (QUIETO) return;
-  // profundidad que se ve en el centro de la imagen, por cuadro del video
-  const Z = [[0, 4], [56, 2.1], [74, 0], [106, -.55], [137, -1.8], [193, -4.5], [236, -7.4], [264, -11.9]];
-  const prof = f => { const i = Math.max(1, Z.findIndex(z => z[0] >= f)), [a, b] = [Z[i - 1], Z[i]]; return a[1] + (b[1] - a[1]) * entre(0, 1, (f - a[0]) / (b[0] - a[0])) };
-  const parado = matchMedia('(max-aspect-ratio: 4/5)'); let act = 0, vivo = false, lista = false;
-  const carga = () => { lista = false; v.src = parado.matches ? v.dataset.parado : v.dataset.ancho; v.load() };
-  v.addEventListener('loadeddata', () => { lista = true; v.classList.add('listo'); v.play().then(() => v.pause()).catch(() => { }) });
-  parado.addEventListener('change', carga); carga();
-  const paso = () => {
-    if (!vivo) return; requestAnimationFrame(paso);
-    const r = s.getBoundingClientRect(), p = entre(0, 1, -r.top / (r.height - innerHeight)), meta = p * 264;
-    act += (meta - act) * .16; if (Math.abs(meta - act) < .05) act = meta;
-    if (lista && !v.seeking && Math.abs(v.currentTime - act / CPS) > .5 / CPS) v.currentTime = Math.min(act / CPS, v.duration - .03);
-    titulo.classList.toggle('ido', act > 9); aguja.classList.toggle('ahora', act > 66);
-    const z = prof(act); hondo.textContent = Math.max(0, -z).toFixed(1).replace('.', ',') + ' m'; aguja.style.setProperty('--z', entre(0, 1, -z / 12));
-    for (const e of P) e.classList.toggle('ahora', act >= +e.dataset.de && act <= +e.dataset.a);
+  const s = $('.film'), v = $('video', s), P = $$('.paso', s), B = $$('.paradas button:not(.film-pausa)', s), boton = $('.film-pausa', s), CPS = 24;
+  const F = [0, ...P.map(p => +p.dataset.f)], LEE = [4600, ...P.map(p => 2300 + 38 * p.textContent.trim().length)];
+  let k = 0, reloj = 0, vivo = false, quieto = QUIETO, anda = false;
+  const parado = matchMedia('(max-aspect-ratio: 4/5)'), carga = () => { v.src = parado.matches ? v.dataset.parado : v.dataset.ancho; v.load() };
+  const texto = n => { $('.titular', s).classList.toggle('ido', n !== 0); P.forEach((p, i) => p.classList.toggle('ahora', i + 1 === n)) };
+  const espera = () => { clearTimeout(reloj); if (vivo && !quieto) reloj = setTimeout(() => va((k + 1) % F.length), LEE[k]) };
+  const llega = () => { anda = false; texto(k); s.classList.remove('corta'); s.classList.add('posa'); espera() };
+  // salto con un fundido: para devolverse, o si el navegador no deja correr el video
+  const salta = () => { s.classList.add('corta'); setTimeout(() => { const fin = () => { v.removeEventListener('seeked', fin); clearTimeout(tope); llega() }, tope = setTimeout(fin, 900); v.addEventListener('seeked', fin); v.currentTime = Math.min(F[k] / CPS, (v.duration || 99) - .02) }, 420) };
+  const sigue = () => { if (!anda) return; if (v.currentTime >= Math.min(F[k] / CPS, v.duration - .06) - .01) { v.pause(); return llega() } requestAnimationFrame(sigue) };
+  const va = n => {
+    clearTimeout(reloj); const antes = k; k = n; s.classList.remove('posa'); texto(-1); B.forEach((b, i) => b.setAttribute('aria-current', i === n));
+    if (n <= antes || QUIETO || v.readyState < 2) { anda = false; v.pause(); return salta() }
+    v.playbackRate = Math.min(4, n - antes > 1 ? 1.5 * (n - antes) : 1); anda = true; v.play().then(sigue).catch(() => { anda = false; salta() });
   };
-  mira(s, si => { if (si && !vivo) { vivo = true; paso() } else if (!si) vivo = false });
+  B.forEach((b, i) => b.addEventListener('click', () => i !== k && va(i)));
+  boton.addEventListener('click', () => { quieto = !quieto; boton.setAttribute('aria-pressed', quieto); boton.setAttribute('aria-label', quieto ? 'Seguir el recorrido' : 'Pausar el recorrido'); quieto ? clearTimeout(reloj) : anda || espera() });
+  v.addEventListener('loadeddata', () => { s.classList.add('lista'); if (k) v.currentTime = F[k] / CPS });
+  parado.addEventListener('change', carga); carga();
+  if (QUIETO) boton.hidden = true;
+  mira(s, si => { vivo = si; if (!si) { clearTimeout(reloj); if (anda) { v.pause(); anda = false; v.currentTime = F[k] / CPS; llega() } } else if (!anda) { s.classList.add('posa'); espera() } }, { threshold: .4 });
 })();

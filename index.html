@@ -44,23 +44,24 @@
   </nav>
 </header>
 <main id="contenido">
-<section class="descenso" aria-label="Recorrido desde la calle hasta la roca">
-  <div class="d-fijo">
-    <picture><source media="(max-aspect-ratio: 4/5)" srcset="img/descenso-v.webp" width="810" height="1440"><img src="img/descenso.webp" width="1600" height="900" fetchpriority="high" alt="Corte de una cuadra de barrio: arriba, las casas y un equipo de perforación de INGEOTOL; abajo, las capas del suelo"></picture>
-    <video class="d-video" data-ancho="video/descenso.mp4" data-parado="video/descenso-v.mp4" width="1600" height="900" muted playsinline preload="auto" tabindex="-1" aria-hidden="true"></video>
-    <div class="titular">
-      <h1>Conozca el suelo antes de construir</h1>
-      <p>Estudios de suelos, estructuras, vías, acueductos y topografía para Ibagué, el Tolima y el resto del país.</p>
-      <div class="botones"><a class="boton" href="#cotizar">Cotizar proyecto</a><a class="boton linea" href="proyectos.html">Ver proyectos</a></div>
-    </div>
-    <div class="paso" data-de="38" data-a="72"><h2>Topografía y exploración</h2><p>Medimos el lote y perforamos hasta la profundidad que la obra necesita. En el camino se saca una muestra de cada capa.</p></div>
-    <div class="paso" data-de="90" data-a="118"><h2>Vías y pavimentos</h2><p>Un pavimento se diseña de abajo hacia arriba: la resistencia del terreno define el espesor de cada capa.</p></div>
-    <div class="paso" data-de="126" data-a="152"><h2>Acueducto y alcantarillado</h2><p>Las redes trabajan enterradas. El diseño tiene en cuenta la zanja, el relleno y el agua que ya hay en el terreno.</p></div>
-    <div class="paso" data-de="172" data-a="206"><h2>Laboratorio de suelos</h2><p>Las muestras se pesan, se secan, se tamizan y se cargan hasta que fallan. De ahí salen los datos con los que se calcula la obra.</p></div>
-    <div class="paso" data-de="218" data-a="244"><h2>Cimentaciones y estructuras</h2><p>Con esos datos se decide dónde apoyar la obra, a qué profundidad y con qué tipo de cimentación.</p></div>
-    <div class="paso roca-cifras" data-de="253" data-a="264"><h2>Más de <span class="cifra"><span data-c="metros">4.000</span> metros</span> perforados</h2>
-      <dl><div><dt>sondeos</dt><dd>Más de <span data-c="sondeos">1.100</span></dd></div><div><dt>apiques</dt><dd>Más de <span data-c="apiques">440</span></dd></div><div><dt>líneas sísmicas</dt><dd>Más de <span data-c="lineas">170</span></dd></div></dl></div>
-    <div class="hondo" aria-hidden="true"><p><b>0,0 m</b></p></div>
+<section class="film" aria-label="Recorrido desde la calle hasta la roca">
+  <picture><source media="(max-aspect-ratio: 4/5)" srcset="img/descenso-v.webp" width="810" height="1440"><img src="img/descenso.webp" width="1600" height="900" fetchpriority="high" alt="Corte de una cuadra de barrio: arriba, las casas y un equipo de perforación de INGEOTOL; abajo, las capas del suelo"></picture>
+  <video data-ancho="video/descenso.mp4" data-parado="video/descenso-v.mp4" width="1600" height="900" muted playsinline preload="auto" tabindex="-1" aria-hidden="true"></video>
+  <div class="titular">
+    <h1>Conozca el suelo antes de construir</h1>
+    <p>Estudios de suelos, estructuras, vías, acueductos y topografía para Ibagué, el Tolima y el resto del país.</p>
+    <div class="botones"><a class="boton" href="#cotizar">Cotizar proyecto</a><a class="boton linea" href="proyectos.html">Ver proyectos</a></div>
+  </div>
+  <div class="paso" data-f="56"><h2>Topografía y exploración</h2><p>Medimos el lote y perforamos hasta la profundidad que la obra necesita. En el camino se saca una muestra de cada capa.</p></div>
+  <div class="paso" data-f="106"><h2>Vías y pavimentos</h2><p>Un pavimento se diseña de abajo hacia arriba: la resistencia del terreno define el espesor de cada capa.</p></div>
+  <div class="paso" data-f="137"><h2>Acueducto y alcantarillado</h2><p>Las redes trabajan enterradas. El diseño tiene en cuenta la zanja, el relleno y el agua que ya hay en el terreno.</p></div>
+  <div class="paso" data-f="193"><h2>Laboratorio de suelos</h2><p>Las muestras se pesan, se secan, se tamizan y se cargan hasta que fallan. De ahí salen los datos con los que se calcula la obra.</p></div>
+  <div class="paso" data-f="236"><h2>Cimentaciones y estructuras</h2><p>Con esos datos se decide dónde apoyar la obra, a qué profundidad y con qué tipo de cimentación.</p></div>
+  <div class="paso roca-cifras" data-f="264"><h2>Más de <span class="cifra"><span data-c="metros">4.000</span> metros</span> perforados</h2>
+    <dl><div><dt>sondeos</dt><dd>Más de <span data-c="sondeos">1.100</span></dd></div><div><dt>apiques</dt><dd>Más de <span data-c="apiques">440</span></dd></div><div><dt>líneas sísmicas</dt><dd>Más de <span data-c="lineas">170</span></dd></div></dl></div>
+  <div class="paradas" role="group" aria-label="Paradas del recorrido">
+    <button type="button" aria-current="true"><span>Calle</span></button><button type="button"><span>Exploración</span></button><button type="button"><span>Vías</span></button><button type="button"><span>Acueducto</span></button><button type="button"><span>Laboratorio</span></button><button type="button"><span>Cimentación</span></button><button type="button"><span>Roca</span></button>
+    <button type="button" class="film-pausa" aria-pressed="false" aria-label="Pausar el recorrido"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M200,32H160a16,16,0,0,0-16,16V208a16,16,0,0,0,16,16h40a16,16,0,0,0,16-16V48A16,16,0,0,0,200,32Zm0,176H160V48h40ZM96,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V48A16,16,0,0,0,96,32Zm0,176H56V48H96Z"/></svg><svg class="ic" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M232.4,114.49,88.32,26.35a16,16,0,0,0-16.2-.3A15.86,15.86,0,0,0,64,39.87V216.13A15.94,15.94,0,0,0,80,232a16.07,16.07,0,0,0,8.36-2.35L232.4,141.51a15.81,15.81,0,0,0,0-27ZM80,215.94V40l143.83,88Z"/></svg></button>
   </div>
 </section>
 
