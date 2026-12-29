@@ -1,0 +1,24 @@
+/* El Tolima en relieve: varas sobre el video, con la altura según los trabajos de cada municipio. Cambia sola de tipo de obra hasta que alguien toque. */
+(() => {
+  const s = $('.relieve'), v = $('video', s), c = $('canvas', s), g = c.getContext('2d'), B = $$('.relieve-b button', s), dice = $('.relieve-d', s), M = RELIEVE.map(m => ({ ...m, h: 0, x: 0, y: 0 })); let tipo = 0, solo = true, reloj = 0, elegido = null, visible = false, antes = 0;
+  const alto = n => n ? .10 + .17 * Math.log2(1 + n) : 0, lista = L => L.length > 1 ? L.slice(0, -1).join(', ') + ' y ' + L.at(-1) : L[0] || '';
+  const texto = () => {
+    if (elegido) { const T = B.slice(1).filter((_, i) => elegido.t[i + 1]).map(b => b.textContent.toLowerCase()); dice.replaceChildren(Object.assign(document.createElement('b'), { textContent: elegido.n + '. ' }), T.length ? 'Trabajos en ' + lista(T) + '.' : 'Trabajos de ingeniería.'); return }
+    const L = M.filter(m => m.t[tipo]).sort((a, b) => b.t[tipo] - a.t[tipo]).map(m => m.n); dice.textContent = tipo ? lista(L.length > 9 ? [...L.slice(0, 8), 'otros ' + (L.length - 8)] : L) + '.' : 'Desde la ladera del nevado hasta la orilla del Magdalena.';
+  };
+  const pon = (k, tocado) => { tipo = k; elegido = null; B.forEach((b, i) => b.setAttribute('aria-pressed', i === k)); texto(); if (tocado) solo = false; clearTimeout(reloj); if (solo && visible && !QUIETO) reloj = setTimeout(() => pon((tipo + 1) % B.length), k ? 3400 : 4600); if (QUIETO) { M.forEach(m => m.h = alto(m.t[tipo])); pinta() } };
+  const pinta = () => {
+    const w = c.clientWidth, h = c.clientHeight, d = Math.min(2, devicePixelRatio || 1); if (c.width !== Math.round(w * d)) { c.width = Math.round(w * d); c.height = Math.round(h * d) } g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, w, h);
+    const n = v.currentTime * 24 / 4, N = M[0].p.length / 4 - 1, k = Math.min(Math.floor(n), N - 1), f = Math.min(1, n - k), q = (m, j) => m.p[4 * k + j] + (m.p[4 * k + 4 + j] - m.p[4 * k + j]) * f, movil = w < 620, usados = [];
+    for (const m of M) { const bx = q(m, 0) * w / 100, by = q(m, 1) * h / 100; m.x = bx + (q(m, 2) * w / 100 - bx) * m.h; m.y = by + (q(m, 3) * h / 100 - by) * m.h; m.bx = bx; m.by = by }
+    const A = M.filter(m => m.h > .01).sort((a, b) => a.by - b.by); g.lineCap = 'round';
+    for (const m of A) { const o = m === elegido; g.strokeStyle = 'rgba(15,38,46,.55)'; g.lineWidth = o ? 6 : 4.4; g.beginPath(); g.moveTo(m.bx, m.by); g.lineTo(m.x, m.y); g.stroke(); g.strokeStyle = o ? '#fff' : '#a6e04a'; g.lineWidth = o ? 3.4 : 2.4; g.stroke(); g.fillStyle = '#0f262e'; g.beginPath(); g.arc(m.x, m.y, (o ? 8 : 5.6) * (movil ? .8 : 1), 0, 7); g.fill(); g.fillStyle = o ? '#fff' : '#a6e04a'; g.beginPath(); g.arc(m.x, m.y, (o ? 5.4 : 3.6) * (movil ? .8 : 1), 0, 7); g.fill() }
+    const t = movil ? 11.5 : 14; g.font = `600 ${t}px Geologica, sans-serif`; g.textBaseline = 'middle';
+    for (const m of [...A].sort((a, b) => (b === elegido) - (a === elegido) || b.t[tipo] - a.t[tipo])) { if (usados.length > (movil ? 7 : 13)) break; const a = g.measureText(m.n).width + 14, r = m.x + a + 14 > w ? m.x - a - 10 : m.x + 10, c_ = [r, m.y - t * .85, r + a, m.y + t * .85]; if (usados.some(u => u[0] < c_[2] + 4 && u[2] > c_[0] - 4 && u[1] < c_[3] + 3 && u[3] > c_[1] - 3)) continue; usados.push(c_); g.globalAlpha = entre(0, 1, m.h / .12); g.fillStyle = 'rgba(248,250,249,.94)'; g.fillRect(c_[0], c_[1], a, t * 1.7); g.fillStyle = '#74a83f'; g.fillRect(c_[0], c_[1], 3, t * 1.7); g.fillStyle = '#0f262e'; g.fillText(m.n, c_[0] + 8, m.y + .5); g.globalAlpha = 1 }
+  };
+  const anda = t => { if (!visible) return; const dt = Math.min(.05, (t - antes) / 1000); antes = t; M.forEach(m => m.h += (alto(m.t[tipo]) - m.h) * (1 - Math.exp(-dt * 5.5))); pinta(); requestAnimationFrame(anda) };
+  const cerca = e => { const r = c.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; let mejor = null, d0 = 30; for (const m of M) if (m.h > .01) { const t = entre(0, 1, ((x - m.bx) * (m.x - m.bx) + (y - m.by) * (m.y - m.by)) / ((m.x - m.bx) ** 2 + (m.y - m.by) ** 2 || 1)), d = Math.hypot(x - m.bx - t * (m.x - m.bx), y - m.by - t * (m.y - m.by)); if (d < d0) { d0 = d; mejor = m } } return mejor };
+  c.addEventListener('click', e => { solo = false; clearTimeout(reloj); elegido = cerca(e); texto(); if (QUIETO) pinta() }); B.forEach((b, i) => b.addEventListener('click', () => pon(i, true)));
+  mira(s, si => { if (si && !v.src) { v.src = v.dataset.src; v.load() } }, { rootMargin: '60%' }); v.addEventListener('loadeddata', pinta); addEventListener('resize', pinta);
+  mira($('.relieve-v', s), si => { visible = si; clearTimeout(reloj); if (!si) return v.pause(); if (QUIETO) return pon(tipo); v.playbackRate = .75; v.play().catch(() => { }); antes = performance.now(); requestAnimationFrame(anda); pon(tipo) }, { threshold: .25 }); texto();
+})();
