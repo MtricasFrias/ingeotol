@@ -125,3 +125,4 @@ button, input, select, textarea { font: inherit; color: inherit; font-variation-
 /* mientras el aviso esté a la vista, los textos de la portada suben para no quedar debajo */
 body:has(.aviso:not([hidden])) .paso { bottom: 104px }
 @media (max-width: 860px) { body:has(.aviso:not([hidden])) .paso { bottom: 112px } }
+.puerta img { mask: linear-gradient(90deg, #0000, #000 9%, #000 91%, #0000), linear-gradient(#0000, #000 9%, #000 91%, #0000); mask-composite: intersect }
