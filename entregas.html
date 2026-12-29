@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex">
+<title>Entregas a clientes | INGEOTOL</title>
+<meta name="description" content="Así reciben los clientes de INGEOTOL sus informes, planos y ensayos: con código, verificación y pago antes de liberar los archivos.">
+<meta name="theme-color" content="#eef1ef">
+<meta name="color-scheme" content="light">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CO">
+<meta property="og:site_name" content="INGEOTOL">
+<meta property="og:title" content="Entregas a clientes | INGEOTOL">
+<meta property="og:description" content="Así reciben los clientes de INGEOTOL sus informes, planos y ensayos: con código, verificación y pago antes de liberar los archivos.">
+<meta property="og:image" content="https://mtricasfrias.github.io/ingeotol/img/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Una cuadra de barrio cortada para ver el suelo que tiene debajo">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/simbolo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icono-180.png">
+<link rel="preload" href="fuentes/geologica.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/estilo.css">
+<script src="js/sitio.js" defer></script>
+<link rel="stylesheet" href="css/entregas.css">
+<script src="js/entregas.js" defer></script>
+</head>
+<body class="p-texto p-entregas">
+<a class="salto" href="#contenido">Ir al contenido</a>
+<header class="barra">
+  <a class="marca" href="index.html"><img src="img/logo.svg" width="371" height="86" alt="INGEOTOL, inicio"></a>
+  <button class="menu-boton" type="button" aria-expanded="false" aria-controls="menu"><span class="sr">Menú</span><svg class="ic" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/></svg><svg class="ic" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></button>
+  <nav class="menu" id="menu" aria-label="Principal">
+    <a href="index.html#simulaciones">Simulaciones</a>
+    <a href="proyectos.html">Proyectos</a>
+    <a href="index.html#laboratorio">Laboratorio</a>
+    <a href="aprender.html">Aprender</a>
+
+    <a class="boton" href="index.html#cotizar">Cotizar proyecto</a>
+  </nav>
+</header>
+<main id="contenido">
+<section class="entrega" data-paso="entrar" aria-label="Demostración de una entrega">
+  <header class="e-cab"><h1>Reciba su estudio</h1><p class="lead">Informes, planos y ensayos en un solo paquete. Usted lo revisa, lo paga y se libera.</p>
+    <p class="demo"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm16-40a8,8,0,0,1-8,8,16,16,0,0,1-16-16V128a8,8,0,0,1,0-16,16,16,0,0,1,16,16v40A8,8,0,0,1,144,176ZM112,84a12,12,0,1,1,12,12A12,12,0,0,1,112,84Z"/></svg><span>Demostración con datos de ejemplo. La zona para clientes todavía no está activa y aquí no se cobra nada.</span></p></header>
+  <div class="vitrina"><video src="video/b-entrega.mp4" poster="img/b-entrega-0.webp" width="1200" height="900" muted playsinline preload="auto" tabindex="-1" aria-label="Una vitrina con llave: por dentro están el informe, los planos, los ensayos y una muestra de suelo"></video></div>
+  <div class="panel">
+    <ol class="ruta" aria-label="Pasos"><li data-r="entrar" aria-current="step">Código</li><li data-r="verificar">Verificación</li><li data-r="paquete">Pago</li><li data-r="libre">Entrega</li></ol>
+
+    <form class="paso-e" data-e="entrar" novalidate>
+      <h2>Abra su entrega</h2>
+      <div class="campo"><label for="codigo">Código de entrega</label><input id="codigo" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="codigo-a"><small id="codigo-a">INGEOTOL se lo da a usted, no aparece en ningún listado.</small></div>
+      <div class="campo"><label for="correo-e">Correo registrado</label><input id="correo-e" type="email" maxlength="80" autocomplete="off" inputmode="email"><p class="mal" id="mal-e" role="alert"></p></div>
+      <div class="botones"><button class="boton" type="submit">Abrir</button><button class="boton linea" type="button" id="ejemplo">Usar datos de ejemplo</button></div>
+    </form>
+
+    <form class="paso-e" data-e="verificar" novalidate hidden>
+      <h2>Confirme que es usted</h2>
+      <p>Enviamos un código de seis números a su correo. Sirve una sola vez.</p>
+      <p class="mensaje"><b>Mensaje de ejemplo</b><span>Su código de INGEOTOL es <button type="button" id="usa-codigo"></button></span></p>
+      <div class="campo"><label for="clave">Código de seis números</label><input id="clave" maxlength="7" inputmode="numeric" autocomplete="one-time-code"><p class="mal" id="mal-v" role="alert"></p></div>
+      <div class="botones"><button class="boton" type="submit">Confirmar</button></div>
+    </form>
+
+    <div class="paso-e" data-e="paquete" hidden>
+      <h2>Edificio de demostración</h2>
+      <p>Compruebe que es su proyecto. La portada se ve completa; lo demás se libera con el pago.</p>
+      <ul class="hojas">
+        <li><img src="img/entrega-portada.webp" width="600" height="849" alt="Portada del informe: Estudio de suelos, Edificio de demostración"><b>Informe</b></li>
+        <li><img src="img/entrega-plano-v.webp" width="600" height="424" alt="Plano protegido, se ve borroso"><b>Planos</b></li>
+        <li><img src="img/entrega-ensayo-v.webp" width="600" height="849" alt="Ensayo protegido, se ve borroso"><b>Ensayos</b></li>
+        <li><img src="img/entrega-registro-v.webp" width="600" height="849" alt="Registro fotográfico protegido, se ve borroso"><b>Fotos</b></li>
+      </ul>
+      <fieldset class="medios"><legend>¿Cómo quiere pagar?</legend>
+        <label><input type="radio" name="medio" value="PSE" checked><svg class="ic" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M24,104H48v64H32a8,8,0,0,0,0,16H224a8,8,0,0,0,0-16H208V104h24a8,8,0,0,0,4.19-14.81l-104-64a8,8,0,0,0-8.38,0l-104,64A8,8,0,0,0,24,104Zm40,0H96v64H64Zm80,0v64H112V104Zm48,64H160V104h32ZM128,41.39,203.74,88H52.26ZM248,208a8,8,0,0,1-8,8H16a8,8,0,0,1,0-16H240A8,8,0,0,1,248,208Z"/></svg><span>PSE</span></label><label><input type="radio" name="medio" value="Tarjeta"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M224,48H32A16,16,0,0,0,16,64V192a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V64A16,16,0,0,0,224,48Zm0,16V88H32V64Zm0,128H32V104H224v88Zm-16-24a8,8,0,0,1-8,8H168a8,8,0,0,1,0-16h32A8,8,0,0,1,208,168Zm-64,0a8,8,0,0,1-8,8H120a8,8,0,0,1,0-16h16A8,8,0,0,1,144,168Z"/></svg><span>Tarjeta</span></label><label><input type="radio" name="medio" value="Transferencia"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M72,104a8,8,0,0,1,8-8h96a8,8,0,0,1,0,16H80A8,8,0,0,1,72,104Zm8,40h96a8,8,0,0,0,0-16H80a8,8,0,0,0,0,16ZM232,56V208a8,8,0,0,1-11.58,7.15L192,200.94l-28.42,14.21a8,8,0,0,1-7.16,0L128,200.94,99.58,215.15a8,8,0,0,1-7.16,0L64,200.94,35.58,215.15A8,8,0,0,1,24,208V56A16,16,0,0,1,40,40H216A16,16,0,0,1,232,56Zm-16,0H40V195.06l20.42-10.22a8,8,0,0,1,7.16,0L96,199.06l28.42-14.22a8,8,0,0,1,7.16,0L160,199.06l28.42-14.22a8,8,0,0,1,7.16,0L216,195.06Z"/></svg><span>Transferencia</span></label></fieldset>
+      <p class="nota" id="medio-t"></p>
+      <div class="botones"><button class="boton" type="button" id="pagar"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M208,80H96V56a32,32,0,0,1,32-32c15.37,0,29.2,11,32.16,25.59a8,8,0,0,0,15.68-3.18C171.32,24.15,151.2,8,128,8A48.05,48.05,0,0,0,80,56V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80Zm0,128H48V96H208V208Zm-80-96a28,28,0,0,0-8,54.83V184a8,8,0,0,0,16,0V166.83A28,28,0,0,0,128,112Zm0,40a12,12,0,1,1,12-12A12,12,0,0,1,128,152Z"/></svg><span>Pagar y liberar</span></button><button class="boton linea" type="button" id="no-es">No es mi proyecto</button></div>
+      <p class="nota">Pago simulado: no se pide ni se guarda ningún dato bancario.</p>
+    </div>
+
+    <div class="paso-e" data-e="libre" hidden>
+      <h2>Es suyo</h2>
+      <p>El paquete quedó liberado. Cada copia sale marcada con el nombre de quien la recibe.</p>
+      <ul class="hojas libres">
+        <li><button type="button" data-doc="Informe"><img src="img/entrega-portada.webp" width="600" height="849" alt=""><b><svg class="ic" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"/></svg>Informe</b></button></li>
+        <li><button type="button" data-doc="Planos"><img src="img/entrega-plano.webp" width="600" height="424" alt=""><b><svg class="ic" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"/></svg>Planos</b></button></li>
+        <li><button type="button" data-doc="Ensayos"><img src="img/entrega-ensayo.webp" width="600" height="849" alt=""><b><svg class="ic" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"/></svg>Ensayos</b></button></li>
+        <li><button type="button" data-doc="Fotos"><img src="img/entrega-registro.webp" width="600" height="849" alt=""><b><svg class="ic" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"/></svg>Fotos</b></button></li>
+      </ul>
+      <p class="nota" id="bajado" role="status">Toque un documento para descargar una muestra en PDF.</p>
+      <div class="botones"><button class="boton linea" type="button" id="otra-vez"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M224,128a96,96,0,0,1-94.71,96H128A95.38,95.38,0,0,1,62.1,197.8a8,8,0,0,1,11-11.63A80,80,0,1,0,71.43,71.39a3.07,3.07,0,0,1-.26.25L44.59,96H72a8,8,0,0,1,0,16H24a8,8,0,0,1-8-8V56a8,8,0,0,1,16,0V85.8L60.25,60A96,96,0,0,1,224,128Z"/></svg><span>Ver la demostración otra vez</span></button></div>
+    </div>
+  </div>
+</section>
+
+<section class="tramo cuida">
+  <h2>Nadie más puede abrirlo</h2>
+  <p class="lead">Así va a proteger INGEOTOL cada paquete cuando la zona entre en servicio.</p>
+  <ul>
+    <li><svg class="ic" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M53.92,34.62A8,8,0,1,0,42.08,45.38L61.32,66.55C25,88.84,9.38,123.2,8.69,124.76a8,8,0,0,0,0,6.5c.35.79,8.82,19.57,27.65,38.4C61.43,194.74,93.12,208,128,208a127.11,127.11,0,0,0,52.07-10.83l22,24.21a8,8,0,1,0,11.84-10.76Zm47.33,75.84,41.67,45.85a32,32,0,0,1-41.67-45.85ZM128,192c-30.78,0-57.67-11.19-79.93-33.25A133.16,133.16,0,0,1,25,128c4.69-8.79,19.66-33.39,47.35-49.38l18,19.75a48,48,0,0,0,63.66,70l14.73,16.2A112,112,0,0,1,128,192Zm6-95.43a8,8,0,0,1,3-15.72,48.16,48.16,0,0,1,38.77,42.64,8,8,0,0,1-7.22,8.71,6.39,6.39,0,0,1-.75,0,8,8,0,0,1-8-7.26A32.09,32.09,0,0,0,134,96.57Zm113.28,34.69c-.42.94-10.55,23.37-33.36,43.8a8,8,0,1,1-10.67-11.92A132.77,132.77,0,0,0,231.05,128a133.15,133.15,0,0,0-23.12-30.77C185.67,75.19,158.78,64,128,64a118.37,118.37,0,0,0-19.36,1.57A8,8,0,1,1,106,49.79,134,134,0,0,1,128,48c34.88,0,66.57,13.26,91.66,38.35,18.83,18.83,27.3,37.62,27.65,38.41A8,8,0,0,1,247.31,131.26Z"/></svg><h3>No se puede buscar</h3><p>No hay listado ni buscador de proyectos. Sin el código correcto, ni siquiera se sabe que existe.</p></li>
+    <li><svg class="ic" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M72,128a134.63,134.63,0,0,1-14.16,60.47,8,8,0,1,1-14.32-7.12A118.8,118.8,0,0,0,56,128,71.73,71.73,0,0,1,83,71.8,8,8,0,1,1,93,84.29,55.76,55.76,0,0,0,72,128Zm56-8a8,8,0,0,0-8,8,184.12,184.12,0,0,1-23,89.1,8,8,0,0,0,14,7.76A200.19,200.19,0,0,0,136,128,8,8,0,0,0,128,120Zm0-32a40,40,0,0,0-40,40,8,8,0,0,0,16,0,24,24,0,0,1,48,0,214.09,214.09,0,0,1-20.51,92A8,8,0,1,0,146,226.83,230,230,0,0,0,168,128,40,40,0,0,0,128,88Zm0-64A104.11,104.11,0,0,0,24,128a87.76,87.76,0,0,1-5,29.33,8,8,0,0,0,15.09,5.33A103.9,103.9,0,0,0,40,128a88,88,0,0,1,176,0,282.24,282.24,0,0,1-5.29,54.45,8,8,0,0,0,6.3,9.4,8.22,8.22,0,0,0,1.55.15,8,8,0,0,0,7.84-6.45A298.37,298.37,0,0,0,232,128,104.12,104.12,0,0,0,128,24ZM94.4,152.17A8,8,0,0,0,85,158.42a151,151,0,0,1-17.21,45.44,8,8,0,0,0,13.86,8,166.67,166.67,0,0,0,19-50.25A8,8,0,0,0,94.4,152.17ZM128,56a72.85,72.85,0,0,0-9,.56,8,8,0,0,0,2,15.87A56.08,56.08,0,0,1,184,128a252.12,252.12,0,0,1-1.92,31A8,8,0,0,0,189,168a8.39,8.39,0,0,0,1,.06,8,8,0,0,0,7.92-7,266.48,266.48,0,0,0,2-33A72.08,72.08,0,0,0,128,56Zm57.93,128.25a8,8,0,0,0-9.75,5.75c-1.46,5.69-3.15,11.4-5,17a8,8,0,0,0,5,10.13,7.88,7.88,0,0,0,2.55.42,8,8,0,0,0,7.58-5.46c2-5.92,3.79-12,5.35-18.05A8,8,0,0,0,185.94,184.26Z"/></svg><h3>Doble verificación</h3><p>Además del código, hay que confirmar con un mensaje que solo llega al cliente registrado.</p></li>
+    <li><svg class="ic" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M128,112a28,28,0,0,0-8,54.83V184a8,8,0,0,0,16,0V166.83A28,28,0,0,0,128,112Zm0,40a12,12,0,1,1,12-12A12,12,0,0,1,128,152Zm80-72H176V56a48,48,0,0,0-96,0V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80ZM96,56a32,32,0,0,1,64,0V80H96ZM208,208H48V96H208V208Z"/></svg><h3>El archivo no sale antes</h3><p>Las vistas previas son imágenes borrosas. El documento de verdad no se descarga hasta que el pago queda en firme.</p></li>
+    <li><svg class="ic" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Zm-32-80a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,136Zm0,32a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,168Z"/></svg><h3>Copias con nombre</h3><p>Cada archivo sale marcado con el cliente y la fecha, y cada entrada queda registrada.</p></li>
+  </ul>
+</section>
+</main>
+<footer class="pie">
+  <img class="pie-roca" src="img/roca.webp" width="1600" height="900" alt="" loading="lazy">
+  <div class="pie-in">
+    <img class="pie-logo" src="img/logo-claro.svg" width="371" height="86" alt="INGEOTOL" loading="lazy">
+    <address>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Carrera%208%20Sur%20%2350-03%2C%20Ibagu%C3%A9%2C%20Tolima" target="_blank" rel="noopener noreferrer">Cra. 8 Sur No. 50-03, Oficina 5<br>Ibagué, Tolima</a>
+    </address>
+    <p class="pie-tel"><a href="https://wa.me/573043384240" target="_blank" rel="noopener noreferrer">WhatsApp 304 338 4240</a><a href="tel:+573013710504">Celular 301 371 0504</a><a href="tel:+576085159784">Fijo (608) 515 9784</a><a href="mailto:ingeotol@gmail.com">ingeotol@gmail.com</a></p>
+    <nav class="pie-legal" aria-label="Legal">
+      <a href="legal.html#terminos">Términos de uso</a>
+      <a href="legal.html#datos">Datos personales</a>
+      <a href="legal.html#cookies">Cookies</a>
+      <a href="legal.html#aviso">Aviso legal</a>
+    </nav>
+    <p class="pie-fin">INGEOTOL S.A.S. Ingeniería Geotécnica del Tolima. NIT 901.035.664-1</p>
+  </div>
+</footer>
+<aside class="aviso" aria-label="Aviso de privacidad" hidden>
+  <p>Esta página no usa cookies de rastreo. <a href="legal.html#cookies">Ver política</a></p>
+  <button class="boton" type="button">Entendido</button>
+</aside>
+</body>
+</html>
