@@ -26,6 +26,8 @@
 <link rel="stylesheet" href="css/estilo.css">
 <script src="js/sitio.js" defer></script>
 <script src="js/descenso.js" defer></script>
+<script src="js/granos.js" defer></script>
+<script src="js/laboratorio.js" defer></script>
 <script src="js/escenas.js" defer></script>
 <script src="js/cotiza.js" defer></script>
 </head>
@@ -65,9 +67,15 @@
   </div>
 </section>
 
-<section class="tramo" id="simulaciones">
-  <h2>Así falla el terreno</h2>
-  <p class="lead">Simulaciones de INGEOTOL en tres dimensiones. El movimiento del suelo está calculado por computador, capa por capa.</p>
+<section class="lab" id="simulaciones" aria-labelledby="lab-t">
+  <div class="lab-cab"><h2 id="lab-t">El suelo por dentro</h2><p class="lead">Problemas comunes, calculados en computador. Baje hasta los granos, vea por qué falla el terreno y decida qué habría hecho usted.</p>
+    <div class="temas" role="tablist" aria-label="Casos"><button type="button" role="tab" id="ladera" aria-controls="guion-ladera" aria-selected="true"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M158.66,196.44l-32,48a8,8,0,1,1-13.32-8.88l32-48a8,8,0,0,1,13.32,8.88ZM232,92a76.08,76.08,0,0,1-76,76H132.28l-29.62,44.44a8,8,0,1,1-13.32-8.88L113.05,168H76A52,52,0,0,1,76,64a53.26,53.26,0,0,1,8.92.76A76.08,76.08,0,0,1,232,92Zm-16,0A60.06,60.06,0,0,0,96,88.46a8,8,0,0,1-16-.92q.21-3.66.77-7.23A38.11,38.11,0,0,0,76,80a36,36,0,0,0,0,72h80A60.07,60.07,0,0,0,216,92Z"/></svg><span>Ladera con lluvia</span></button></div></div>
+  <div class="mesa">
+    <div class="vista"><video class="base" width="1600" height="900" muted playsinline preload="none"></video><video class="alt" width="1600" height="900" muted playsinline preload="none"></video><canvas aria-hidden="true"></canvas>
+      <p class="nombre" aria-hidden="true"></p><p class="grano" aria-hidden="true" hidden></p><div class="escala" aria-hidden="true"><i></i><span></span></div><div class="medida" aria-hidden="true"><b></b><span></span></div>
+      <div class="manejo"><button type="button" class="corre" aria-pressed="false" aria-label="Pausar"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M200,32H160a16,16,0,0,0-16,16V208a16,16,0,0,0,16,16h40a16,16,0,0,0,16-16V48A16,16,0,0,0,200,32Zm0,176H160V48h40ZM96,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V48A16,16,0,0,0,96,32Zm0,176H56V48H96Z"/></svg><svg class="ic" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M232.4,114.49,88.32,26.35a16,16,0,0,0-16.2-.3A15.86,15.86,0,0,0,64,39.87V216.13A15.94,15.94,0,0,0,80,232a16.07,16.07,0,0,0,8.36-2.35L232.4,141.51a15.81,15.81,0,0,0,0-27ZM80,215.94V40l143.83,88Z"/></svg></button><button type="button" class="ver-fuerzas" aria-pressed="false" hidden>Ver las fuerzas</button></div></div>
+    <ol class="guion" id="guion-ladera" role="tabpanel" aria-labelledby="ladera" data-medida="fuerza entre los granos" data-unidad="%" data-desc="Corte de una ladera con una vía y dos casas mientras llueve"><li><h3><button type="button">Llueve varios días</button></h3><div class="cuerpo"><div><p data-f="0">Una ladera cortada para abrir la vía, con una casa arriba y otra abajo.</p><p data-f="50">La tierra oscura ya está mojada.</p></div></div></li><li><h3><button type="button">Entre los granos</button></h3><div class="cuerpo"><div><p data-f="77">Nos acercamos a esa tierra hasta ver grano por grano.</p><p data-f="142">Con poca humedad la ladera se sostiene: el agua forma puentes diminutos que pegan un grano con otro.</p><p data-f="168" data-fuerzas>Las líneas son la fuerza que pasa de grano a grano. Toque uno para ver en cuántos se apoya.</p><p data-f="200">Sigue entrando agua. Cuando llena los huecos, los puentes desaparecen y el agua empuja los granos.</p><p data-f="278" data-nombre="Pérdida de succión">Esa unión se llama succión. Sin ella los granos se sueltan y ruedan: así empiezan muchos deslizamientos en temporada de lluvias.</p></div></div></li><li><h3><button type="button">La ladera cede</button></h3><div class="cuerpo"><div><p data-f="353">Lo mismo pasa en toda la ladera al tiempo.</p><p data-f="416">La tierra mojada pesa más y se agarra menos. Se desprende, tapa la vía y llega a la casa de abajo.</p></div></div></li><li data-pregunta><h3><button type="button">¿Qué habría hecho usted?</button></h3><div class="cuerpo"><div><p class="pide">Vuelva al primer día de lluvia y elija una salida.</p><div class="salidas"><button type="button" data-s="esperar"><img src="img/op-ladera-esperar.webp" width="640" height="400" alt="" loading="lazy"><b>Esperar a que escampe</b><span>Sin hacer obras</span></button><button type="button" data-s="drenes" data-v="drenes" data-bien><img src="img/op-ladera-drenes.webp" width="640" height="400" alt="" loading="lazy"><b>Sacarle el agua</b><span>Cunetas y drenes</span></button><button type="button" data-s="arboles"><img src="img/op-ladera-arboles.webp" width="640" height="400" alt="" loading="lazy"><b>Sembrar árboles</b><span>Raíces que amarren la tierra</span></button></div><div class="res" data-r="esperar" hidden><h4 data-mal><svg class="ic" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg>La ladera cae igual</h4><p>El agua que ya entró se queda adentro. Una ladera puede moverse horas o días después de que deja de llover.</p></div><div class="res" data-r="drenes" hidden><h4><svg class="ic" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg>La ladera aguanta</h4><p>La cuneta de arriba recoge la lluvia antes de que entre. Los drenes sacan la que ya está adentro, y la tierra conserva la unión entre sus granos.</p></div><div class="res" data-r="arboles" hidden><h4 data-mal><svg class="ic" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg>La ladera cae igual</h4><p>Las raíces amarran la capa de encima. Esta falla pasa más abajo, donde el agua encontró la roca.</p></div><div class="botones" hidden><button class="boton" type="button" data-leccion>Ver la enseñanza</button><button class="boton linea" type="button" data-otra>Probar otra</button></div></div></div></li><li data-ensena><h3><button type="button">Lo que enseña este caso</button></h3><div class="cuerpo"><div><p class="idea">En una ladera se maneja primero el agua y después la tierra.</p><p class="sen">Señales que piden una revisión:</p><ul><li>Grietas en arco en el terreno o en la vía</li><li>Árboles, postes o cercas inclinados</li><li>Agua que brota donde antes no salía</li></ul><p>En la vía Cunday - Villarrica, la causa era el agua lluvia mal conducida. <a href="proyectos.html#villarrica">Ver el proyecto</a></p></div></div></li></ol>
+  </div>
 </section>
 
 <section class="escena" data-estado="inicio" aria-labelledby="e-pisos">
@@ -86,21 +94,6 @@
         <p data-v="1" data-t="4.4">Los pilotes atraviesan el relleno y la arcilla blanda, y apoyan los cinco pisos en gravas firmes.</p>
       </div></div>
     <div class="mandos"><button class="boton accion" type="button" data-t="Sumar un piso"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg><span>Sumar un piso</span></button></div>
-  </div>
-</section>
-
-<section class="escena" data-estado="inicio" aria-labelledby="e-ladera">
-  <video class="activo" data-src="video/ladera.mp4" data-cortes="9.5" poster="img/ladera.webp" width="1600" height="900" muted playsinline preload="none" aria-label="Una ladera que se moja con la lluvia, se desprende y tapa la vía que tiene debajo"></video>
-  <div class="escena-t">
-    <div><h3 id="e-ladera">Haga llover sobre la montaña</h3>
-      <div class="frases" aria-live="polite">
-        <p data-v="0" data-t="0">Una ladera cortada para abrir la vía, con casas arriba y abajo.</p>
-        <p data-v="0" data-t="1">El agua entra por la superficie y baja hasta encontrar la roca.</p>
-        <p data-v="0" data-t="3">El suelo mojado pesa más y se sostiene menos.</p>
-        <p data-v="0" data-t="4.9">La ladera se desprende y se lleva la vía.</p>
-        <p data-v="0" data-t="9">En la vía Cunday - Villarrica, lo que movía el terreno era el agua lluvia mal conducida. <a href="proyectos.html#villarrica">Conozca el caso</a></p>
-      </div></div>
-    <div class="mandos"><button class="boton accion" type="button" data-t="Que llueva"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M158.66,196.44l-32,48a8,8,0,1,1-13.32-8.88l32-48a8,8,0,0,1,13.32,8.88ZM232,92a76.08,76.08,0,0,1-76,76H132.28l-29.62,44.44a8,8,0,1,1-13.32-8.88L113.05,168H76A52,52,0,0,1,76,64a53.26,53.26,0,0,1,8.92.76A76.08,76.08,0,0,1,232,92Zm-16,0A60.06,60.06,0,0,0,96,88.46a8,8,0,0,1-16-.92q.21-3.66.77-7.23A38.11,38.11,0,0,0,76,80a36,36,0,0,0,0,72h80A60.07,60.07,0,0,0,216,92Z"/></svg><span>Que llueva</span></button></div>
   </div>
 </section>
 
@@ -124,6 +117,8 @@
     <div class="caso-t"><h3>Una roca de 5 centímetros que cargó 15 toneladas</h3><p>Ese fue el resultado de uno de los núcleos sacados junto a la quebrada. El laboratorio siguió en la obra, con el diseño de la mezcla y el control del concreto.</p><p class="lugar">Puente en Planadas, 2023</p></div>
   </article>
 </div>
+
+
 
 <section class="tramo" id="laboratorio">
   <h2>Del terreno al resultado</h2>
