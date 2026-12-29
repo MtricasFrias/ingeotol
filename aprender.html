@@ -2,116 +2,74 @@
 <html lang="es-CO">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; require-trusted-types-for 'script'; trusted-types ingeotol; upgrade-insecure-requests">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex">
-<title>Aprender | Seis lecciones de suelos con Perfilio, de INGEOTOL</title>
-<meta name="description" content="Simuladores para entender el suelo: golpes, arcillas, laderas, licuación, asentamientos y ondas, con casos reales del Tolima.">
-<meta name="theme-color" content="#0e2730">
+<title>Aprender sobre suelos | INGEOTOL</title>
+<meta name="description" content="Por qué se inclina una casa, por qué se cae una ladera cuando llueve y cómo se vuelve líquida la arena, explicado por INGEOTOL.">
+<meta name="theme-color" content="#eef1ef">
+<meta name="color-scheme" content="light">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_CO">
 <meta property="og:site_name" content="INGEOTOL">
-<meta property="og:title" content="Aprender | Seis lecciones de suelos con Perfilio, de INGEOTOL">
-<meta property="og:description" content="Simuladores para entender el suelo: golpes, arcillas, laderas, licuación, asentamientos y ondas, con casos reales del Tolima.">
+<meta property="og:title" content="Aprender sobre suelos | INGEOTOL">
+<meta property="og:description" content="Por qué se inclina una casa, por qué se cae una ladera cuando llueve y cómo se vuelve líquida la arena, explicado por INGEOTOL.">
 <meta property="og:image" content="https://mtricasfrias.github.io/ingeotol/img/compartir.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="INGEOTOL, ingeniería integral desde el suelo">
+<meta property="og:image:alt" content="Una cuadra de barrio cortada para ver el suelo que tiene debajo">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/simbolo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/icono-180.png">
+<link rel="preload" href="fuentes/geologica.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/estilo.css">
-<script src="js/iso.js" defer></script>
-<script src="js/datos.js" defer></script>
-<script src="js/lito.js" defer></script>
-<script src="js/perfilio.js" defer></script>
-<script src="js/lecciones.js" defer></script>
 <script src="js/sitio.js" defer></script>
-<script src="js/aprender.js" defer></script>
+
 </head>
-<body class="p-aprender">
+<body class="p-texto p-aprender">
 <a class="salto" href="#contenido">Ir al contenido</a>
 <header class="barra">
-  <div class="barra-in">
-    <a class="marca" href="index.html"><img src="img/logo-claro.svg" width="371" height="86" alt="INGEOTOL, inicio"></a>
-    <button class="menu-boton" type="button" aria-expanded="false" aria-controls="menu"><span class="sr">Menú</span><svg class="ic" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/></svg></button>
-    <nav class="menu" id="menu" aria-label="Principal">
-      <a href="index.html#servicios">Servicios</a>
-      <a href="proyectos.html">Proyectos</a>
-      <a href="index.html#laboratorio">Laboratorio</a>
-      <a href="aprender.html">Aprender</a>
-      <a href="index.html#nosotros">Nosotros</a>
-      <a class="boton" href="index.html#cotizar">Cotizar proyecto</a>
-    </nav>
-  </div>
+  <a class="marca" href="index.html"><img src="img/logo.svg" width="371" height="86" alt="INGEOTOL, inicio"></a>
+  <button class="menu-boton" type="button" aria-expanded="false" aria-controls="menu"><span class="sr">Menú</span><svg class="ic" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/></svg><svg class="ic" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></button>
+  <nav class="menu" id="menu" aria-label="Principal">
+    <a href="index.html#simulaciones">Simulaciones</a>
+    <a href="proyectos.html">Proyectos</a>
+    <a href="index.html#laboratorio">Laboratorio</a>
+    <a href="aprender.html">Aprender</a>
+
+    <a class="boton" href="index.html#cotizar">Cotizar proyecto</a>
+  </nav>
 </header>
-<noscript><p class="sin-js">Active JavaScript en su navegador para ver el mapa y las lecciones. Para cotizar, escriba a ingeotol@gmail.com.</p></noscript>
 <main id="contenido">
-<section class="aula">
-  <div class="aula-in">
-    <div class="aula-t">
-      <h1>Vamos por capas</h1>
-      <p>Perfilio salió de un sondeo y conoce el Tolima por dentro. Mueva, golpee y sacuda: él le explica qué está pasando.</p>
-    </div>
-    <div class="aula-p" id="aula-p"></div>
-  </div>
-  <svg class="estratos" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true"><path class="e-ver" d="M0 34C190 4 360 56 600 36S1000 2 1180 26 1370 40 1440 22V150H0Z"/><path class="e-caf" d="M0 66C210 40 380 86 620 68S1010 38 1190 62 1370 76 1440 58V150H0Z"/><path class="e-agu" d="M0 96C230 74 420 116 660 100S1040 72 1210 94 1380 104 1440 90V150H0Z"/><path class="e-pap" d="M0 124C240 106 430 142 680 128S1050 104 1220 122 1390 130 1440 118V151H0Z"/></svg>
-</section>
-
-<section class="franja lecciones" id="lecciones">
-  <div class="lec-in">
-    <div class="capas" id="capas" role="tablist" aria-label="Lecciones" aria-orientation="vertical"></div>
-    <article class="leccion" id="leccion" role="tabpanel"></article>
-  </div>
-  <p class="nota">Los simuladores exageran los movimientos para que se vean. Sirven para entender, no para diseñar ni para saber si un terreno es seguro.</p>
-</section>
-
-<section class="glosario">
-  <div class="franja">
-    <h2>Palabras que se oyen en una obra</h2>
-    <div class="glo">
-      <details><summary>Apique</summary><p>Hueco excavado a mano o con máquina para ver las capas de cerca y sacar muestras.</p></details>
-      <details><summary>Sondeo</summary><p>Perforación angosta y profunda. De ella salen muestras ordenadas por profundidad.</p></details>
-      <details><summary>Nivel freático</summary><p>Profundidad a la que el suelo ya está lleno de agua. Cambia con la época del año.</p></details>
-      <details><summary>Cohesión y fricción</summary><p>Las dos formas que tiene un suelo de agarrarse: unas partículas se pegan entre sí y otras se traban al rozarse.</p></details>
-      <details><summary>Capacidad portante</summary><p>Cuánto peso recibe el suelo, por cada metro cuadrado, sin fallar ni hundirse de más.</p></details>
-      <details><summary>Zapata, losa y pilote</summary><p>Tres maneras de apoyar una obra: un apoyo ancho bajo cada columna, una placa completa o columnas enterradas que buscan suelo firme.</p></details>
-      <details><summary>Talud</summary><p>Superficie inclinada de un terreno, natural o cortada por una obra.</p></details>
-      <details><summary>Socavación</summary><p>Lo que pasa cuando el agua de un río se lleva el suelo que sostiene un apoyo.</p></details>
-      <details><summary>Relleno</summary><p>Material puesto por personas. Si no se compactó bien, se sigue acomodando con los años.</p></details>
-      <details><summary>Compactación</summary><p>Apretar el suelo por capas, con la humedad adecuada, para que no se hunda después.</p></details>
-      <details><summary>CBR</summary><p>Ensayo que compara la resistencia de un suelo con la de una piedra triturada de referencia. Se usa para diseñar vías.</p></details>
-      <details><summary>Meteorización</summary><p>El proceso que convierte la roca en suelo, a punta de agua, clima y tiempo.</p></details>
-    </div>
-  </div>
-</section>
-
-<section class="franja tema">
-  <h2>¿Qué quiere que explique Perfilio?</h2>
-  <p class="lead">Cuéntenos qué tema le sirve para su casa, su obra o su carrera.</p>
-  <a class="boton oscuro" href="https://wa.me/573043384240?text=Hola%2C%20INGEOTOL.%20Me%20gustar%C3%ADa%20que%20Perfilio%20explicara%3A%20" target="_blank" rel="noopener noreferrer"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M187.58,144.84l-32-16a8,8,0,0,0-8,.5l-14.69,9.8a40.55,40.55,0,0,1-16-16l9.8-14.69a8,8,0,0,0,.5-8l-16-32A8,8,0,0,0,104,64a40,40,0,0,0-40,40,88.1,88.1,0,0,0,88,88,40,40,0,0,0,40-40A8,8,0,0,0,187.58,144.84ZM152,176a72.08,72.08,0,0,1-72-72A24,24,0,0,1,99.29,80.46l11.48,23L101,118a8,8,0,0,0-.73,7.51,56.47,56.47,0,0,0,30.15,30.15A8,8,0,0,0,138,155l14.61-9.74,23,11.48A24,24,0,0,1,152,176ZM128,24A104,104,0,0,0,36.18,176.88L24.83,210.93a16,16,0,0,0,20.24,20.24l34.05-11.35A104,104,0,1,0,128,24Zm0,192a87.87,87.87,0,0,1-44.06-11.81,8,8,0,0,0-6.54-.67L40,216,52.47,178.6a8,8,0,0,0-.66-6.54A88,88,0,1,1,128,216Z"/></svg> Proponer un tema</a>
-</section>
+<section class="tramo portadilla"><h1>Por qué falla el terreno</h1><p class="lead">Seis preguntas que llegan a cualquier obra, con respuesta corta para todos y respuesta técnica para quien estudia el tema.</p></section>
+<article class="tema ve" id="torcido"><video data-fondo="video/pisos.mp4" poster="img/pisos.webp" width="1600" height="900" muted loop playsinline preload="none" aria-label="Una casa a la que se le suman pisos hasta que el relleno cede y se inclina"></video><div class="tema-t"><h2>¿Qué pasa si un lado baja más que el otro?</h2><p>Casi todos los edificios se asientan un poco, y no pasa nada si bajan parejo. El problema es cuando un lado baja más que el otro: puertas que no cierran, grietas en diagonal y, en el peor caso, un edificio inclinado.</p><details><summary>Para estudiantes e ingenieros</summary><p>Es el asentamiento diferencial. Más que el asentamiento total importa la distorsión angular: la diferencia entre dos apoyos dividida por la distancia que los separa. Aparece cuando la rigidez del suelo cambia dentro de la misma planta, por ejemplo al pasar de corte a relleno. Una salida es llevar todas las cargas al mismo estrato.</p><p><b>Para buscar:</b> distorsión angular, consolidación, interacción suelo-estructura, losa pilotada.</p></details><p class="nota">Un relleno puede verse igual de firme que el terreno natural. La diferencia se nota cuando le ponen peso.</p></div></article>
+<article class="tema ve" id="ladera"><video data-fondo="video/ladera.mp4" poster="img/ladera.webp" width="1600" height="900" muted loop playsinline preload="none" aria-label="Una ladera que se moja con la lluvia y se desprende sobre la vía"></video><div class="tema-t"><h2>¿Por qué se cae una ladera cuando llueve?</h2><p>En una ladera el peso empuja hacia abajo y el agarre del suelo la sostiene. Cuando llueve mucho, el agua suma peso y le quita agarre. Por eso la primera obra casi nunca es un muro: es darle salida al agua.</p><details><summary>Para estudiantes e ingenieros</summary><p>El factor de seguridad compara la resistencia disponible con la necesaria para el equilibrio. Al subir el nivel del agua aumenta la presión de poros, baja el esfuerzo efectivo en la superficie de falla y con él la resistencia al corte. En suelos parcialmente saturados, además, la lluvia borra la succión que ayudaba a sostenerlos. Y un muro sin drenaje queda cargando también el agua.</p><p><b>Para buscar:</b> esfuerzo efectivo, equilibrio límite, presión de poros, drenes horizontales.</p></details><p class="nota">En una ladera de Planadas se recomendó conservar los árboles, porque sus raíces ayudan a coser el suelo.</p></div></article>
+<article class="tema ve" id="licua"><div class="tema-t"><h2>¿Cómo se vuelve líquida la arena?</h2><p>Los granos de una arena suelta se sostienen porque se tocan. Si está llena de agua y la sacude un sismo fuerte, los granos quieren acomodarse, el agua no alcanza a salir y termina cargando ella el peso. Por unos segundos el suelo se porta como un líquido.</p><details><summary>Para estudiantes e ingenieros</summary><p>Se llama licuación. La arena suelta tiende a compactarse con la sacudida; como el agua no drena a tiempo, sube la presión de poros y baja el esfuerzo efectivo. Cuando este se acerca a cero, el suelo casi pierde la resistencia al corte. Se evalúa comparando, a cada profundidad, el esfuerzo cíclico que pide el sismo con el que el suelo puede resistir.</p><p><b>Para buscar:</b> razón de esfuerzo cíclico (CSR), razón de resistencia cíclica (CRR), contenido de finos, desplazamiento lateral.</p></details><p class="nota">Lo pesado se hunde, pero lo liviano y enterrado, como un tanque vacío, puede salir a flote.</p></div></article>
+<article class="tema ve" id="arcilla"><div class="tema-t"><h2>¿Por qué una casa se agrieta en verano?</h2><p>Algunas arcillas guardan agua entre láminas microscópicas. Con las lluvias se hinchan y levantan la casa. Con el verano se encogen y la dejan caer. Los bordes se mueven más que el centro, y por eso las paredes se agrietan.</p><details><summary>Para estudiantes e ingenieros</summary><p>Las arcillas del grupo de las esmectitas toman agua entre sus láminas y cambian de volumen. Se sospecha de ellas cuando el índice de plasticidad es alto y se confirman con ensayos de expansión. El daño viene del cambio de humedad dentro de la zona activa: afecta el borde antes que el centro. Se maneja cimentando por debajo de esa zona, reemplazando el material o manteniendo pareja la humedad.</p><p><b>Para buscar:</b> zona activa, límites de Atterberg, presión de expansión, succión.</p></details><p class="nota">La forma de la grieta da una pista: si abre por arriba, bajaron los bordes; si abre por abajo, subieron.</p></div></article>
+<article class="tema ve" id="golpes"><div class="tema-t"><h2>¿Qué tan duro está el suelo?</h2><p>Un martillo cae siempre desde la misma altura sobre un tubo que va bajando. Si el tubo se hunde fácil, el suelo es flojo. Si cuesta, es firme. Contar esos golpes es una de las formas más usadas de preguntarle al suelo cuánto resiste.</p><details><summary>Para estudiantes e ingenieros</summary><p>Es el ensayo de penetración estándar, o SPT. El número de golpes de campo, N, se corrige antes de usarlo por la energía del equipo, el peso del suelo de encima, el diámetro del hueco y el largo de las varillas. Funciona mejor en arenas. En gravas y bolos engaña: el muestreador puede rebotar en una piedra y dar un N altísimo en un suelo que no lo merece.</p><p><b>Para buscar:</b> N60, rechazo, energía del martillo, correlaciones de N con el ángulo de fricción.</p></details><p class="nota">También en Lérida hubo un ensayo que rebotó sin haber llegado a la roca.</p></div></article>
+<article class="tema ve" id="ondas"><div class="tema-t"><h2>¿Se puede ver el suelo sin excavar?</h2><p>Un golpe de mazo produce ondas que viajan por el terreno. En suelo firme corren; en suelo blando se demoran. Con sensores puestos en fila se mide cuánto tarda en llegar cada una, y con eso se dibuja lo que hay debajo.</p><details><summary>Para estudiantes e ingenieros</summary><p>La rigidez a pequeñas deformaciones sale de la velocidad de la onda de corte: G = ρ·Vs², donde ρ es la densidad. Se mide dentro de un sondeo (down-hole) o desde la superficie, con ondas superficiales (MASW) o con refracción. En refracción, el quiebre de la gráfica de tiempo contra distancia permite calcular a qué profundidad está el estrato rápido. Siempre se calibra con sondeos.</p><p><b>Para buscar:</b> Vs30, down-hole, MASW, refracción sísmica, distancia de cruce.</p></details><p class="nota">A veces ni siquiera hace falta golpear: hay métodos que usan la vibración normal de la ciudad.</p></div></article>
+<p class="tramo nota">Material educativo. No reemplaza un estudio de suelos ni el concepto firmado de un profesional.</p>
 </main>
 <footer class="pie">
-  <svg class="estratos" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path class="e-ver" d="M0 26C180 4 330 44 560 30S980 2 1160 22 1360 34 1440 18V120H0Z"/><path class="e-caf" d="M0 58C210 38 380 74 620 60S1010 36 1190 56 1370 66 1440 50V120H0Z"/><path class="e-agu" d="M0 90C230 74 420 106 660 92S1040 70 1210 88 1380 96 1440 84V120H0Z"/></svg>
+  <img class="pie-roca" src="img/roca.webp" width="1600" height="900" alt="" loading="lazy">
   <div class="pie-in">
-    <div class="pie-marca"><img src="img/logo-claro.svg" width="371" height="86" alt="INGEOTOL" loading="lazy"><p>Hecho con esmero, desde el suelo.</p></div>
+    <img class="pie-logo" src="img/logo-claro.svg" width="371" height="86" alt="INGEOTOL" loading="lazy">
     <address>
-      <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Carrera%208%20Sur%20%2350-03%2C%20Ibagu%C3%A9%2C%20Tolima" target="_blank" rel="noopener noreferrer">Cra. 8 Sur No. 50-03, Oficina 5<br>Ibagué, Tolima</a></p>
-      <p><a href="https://wa.me/573043384240" target="_blank" rel="noopener noreferrer">WhatsApp 304 338 4240</a><br><a href="tel:+573013710504">Celular 301 371 0504</a><br><a href="tel:+576085159784">Fijo (608) 515 9784</a><br><a href="mailto:ingeotol@gmail.com">ingeotol@gmail.com</a></p>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Carrera%208%20Sur%20%2350-03%2C%20Ibagu%C3%A9%2C%20Tolima" target="_blank" rel="noopener noreferrer">Cra. 8 Sur No. 50-03, Oficina 5<br>Ibagué, Tolima</a>
     </address>
-    <nav aria-label="Legal">
+    <p class="pie-tel"><a href="https://wa.me/573043384240" target="_blank" rel="noopener noreferrer">WhatsApp 304 338 4240</a><a href="tel:+573013710504">Celular 301 371 0504</a><a href="tel:+576085159784">Fijo (608) 515 9784</a><a href="mailto:ingeotol@gmail.com">ingeotol@gmail.com</a></p>
+    <nav class="pie-legal" aria-label="Legal">
       <a href="legal.html#terminos">Términos de uso</a>
       <a href="legal.html#datos">Datos personales</a>
       <a href="legal.html#cookies">Cookies</a>
       <a href="legal.html#aviso">Aviso legal</a>
     </nav>
+    <p class="pie-fin">INGEOTOL S.A.S. Ingeniería Geotécnica del Tolima. NIT 901.035.664-1</p>
   </div>
-  <p class="pie-fin">INGEOTOL S.A.S. Ingeniería Geotécnica del Tolima. NIT 901.035.664-1</p>
 </footer>
 <aside class="aviso" aria-label="Aviso de privacidad" hidden>
-  <p>Esta página no usa cookies de rastreo. Solo guarda en su navegador sus preferencias. <a href="legal.html#cookies">Ver política</a></p>
+  <p>Esta página no usa cookies de rastreo. <a href="legal.html#cookies">Ver política</a></p>
   <button class="boton" type="button">Entendido</button>
 </aside>
 </body>

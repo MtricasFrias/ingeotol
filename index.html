@@ -2,178 +2,203 @@
 <html lang="es-CO">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; require-trusted-types-for 'script'; trusted-types ingeotol; upgrade-insecure-requests">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex">
-<title>INGEOTOL | Estudios de suelos e ingeniería en Ibagué y el Tolima</title>
-<meta name="description" content="Estudios de suelos, estructuras, vías, agua, topografía y laboratorio. Un equipo de Ibagué que estudia el terreno antes de construir.">
-<meta name="theme-color" content="#0e2730">
+<title>INGEOTOL | Estudios de suelos e ingeniería geotécnica en Ibagué y el Tolima</title>
+<meta name="description" content="Estudios de suelos, estructuras, vías, acueductos, topografía y laboratorio en Ibagué. Vea en 3D qué pasa debajo de una obra cuando el terreno cede.">
+<meta name="theme-color" content="#eef1ef">
+<meta name="color-scheme" content="light">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_CO">
 <meta property="og:site_name" content="INGEOTOL">
-<meta property="og:title" content="INGEOTOL | Estudios de suelos e ingeniería en Ibagué y el Tolima">
-<meta property="og:description" content="Estudios de suelos, estructuras, vías, agua, topografía y laboratorio. Un equipo de Ibagué que estudia el terreno antes de construir.">
+<meta property="og:title" content="INGEOTOL | Estudios de suelos e ingeniería geotécnica en Ibagué y el Tolima">
+<meta property="og:description" content="Estudios de suelos, estructuras, vías, acueductos, topografía y laboratorio en Ibagué. Vea en 3D qué pasa debajo de una obra cuando el terreno cede.">
 <meta property="og:image" content="https://mtricasfrias.github.io/ingeotol/img/compartir.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="INGEOTOL, ingeniería integral desde el suelo">
+<meta property="og:image:alt" content="Una cuadra de barrio cortada para ver el suelo que tiene debajo">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/simbolo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/icono-180.png">
+<link rel="preload" href="fuentes/geologica.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/estilo.css">
-<script src="js/iso.js" defer></script>
-<script src="js/datos.js" defer></script>
-<script src="js/lito.js" defer></script>
-<script src="js/mapa.js" defer></script>
-<script src="js/perfilio.js" defer></script>
-<script src="js/escenas.js" defer></script>
 <script src="js/sitio.js" defer></script>
-<script src="js/inicio.js" defer></script>
+<script src="js/descenso.js" defer></script>
+<script src="js/escenas.js" defer></script>
+<script src="js/cotiza.js" defer></script>
 </head>
 <body class="inicio">
 <a class="salto" href="#contenido">Ir al contenido</a>
 <header class="barra">
-  <div class="barra-in">
-    <a class="marca" href="index.html"><img src="img/logo-claro.svg" width="371" height="86" alt="INGEOTOL, inicio"></a>
-    <button class="menu-boton" type="button" aria-expanded="false" aria-controls="menu"><span class="sr">Menú</span><svg class="ic" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/></svg></button>
-    <nav class="menu" id="menu" aria-label="Principal">
-      <a href="index.html#servicios">Servicios</a>
-      <a href="proyectos.html">Proyectos</a>
-      <a href="index.html#laboratorio">Laboratorio</a>
-      <a href="aprender.html">Aprender</a>
-      <a href="index.html#nosotros">Nosotros</a>
-      <a class="boton" href="index.html#cotizar">Cotizar proyecto</a>
-    </nav>
-  </div>
+  <a class="marca" href="index.html"><img src="img/logo.svg" width="371" height="86" alt="INGEOTOL, inicio"></a>
+  <button class="menu-boton" type="button" aria-expanded="false" aria-controls="menu"><span class="sr">Menú</span><svg class="ic" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/></svg><svg class="ic" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></button>
+  <nav class="menu" id="menu" aria-label="Principal">
+    <a href="index.html#simulaciones">Simulaciones</a>
+    <a href="proyectos.html">Proyectos</a>
+    <a href="index.html#laboratorio">Laboratorio</a>
+    <a href="aprender.html">Aprender</a>
+
+    <a class="boton" href="index.html#cotizar">Cotizar proyecto</a>
+  </nav>
 </header>
-<noscript><p class="sin-js">Active JavaScript en su navegador para ver el mapa y las lecciones. Para cotizar, escriba a ingeotol@gmail.com.</p></noscript>
 <main id="contenido">
-<section class="hero">
-  <div class="hero-in">
-    <div class="hero-t">
-      <h1>Ingeniería integral desde el suelo.</h1>
-      <p>Estudios de suelos, estructuras, vías, agua y topografía para Ibagué, el Tolima y Colombia.</p>
+<section class="descenso" aria-label="Recorrido desde la calle hasta la roca">
+  <div class="d-fijo">
+    <picture><source media="(max-aspect-ratio: 4/5)" srcset="img/descenso-v.webp" width="810" height="1440"><img src="img/descenso.webp" width="1600" height="900" fetchpriority="high" alt="Corte de una cuadra de barrio: arriba, las casas y un equipo de perforación de INGEOTOL; abajo, las capas del suelo"></picture>
+    <video class="d-video" data-ancho="video/descenso.mp4" data-parado="video/descenso-v.mp4" width="1600" height="900" muted playsinline preload="auto" tabindex="-1" aria-hidden="true"></video>
+    <div class="titular">
+      <h1>Conozca el suelo antes de construir</h1>
+      <p>Estudios de suelos, estructuras, vías, acueductos y topografía para Ibagué, el Tolima y el resto del país.</p>
       <div class="botones"><a class="boton" href="#cotizar">Cotizar proyecto</a><a class="boton linea" href="proyectos.html">Ver proyectos</a></div>
     </div>
-    <div class="mapa" id="mapa-inicio"></div>
-  </div>
-  <svg class="estratos" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true"><path class="e-ver" d="M0 34C190 4 360 56 600 36S1000 2 1180 26 1370 40 1440 22V150H0Z"/><path class="e-caf" d="M0 66C210 40 380 86 620 68S1010 38 1190 62 1370 76 1440 58V150H0Z"/><path class="e-agu" d="M0 96C230 74 420 116 660 100S1040 72 1210 94 1380 104 1440 90V150H0Z"/><path class="e-pap" d="M0 124C240 106 430 142 680 128S1050 104 1220 122 1390 130 1440 118V151H0Z"/></svg>
-</section>
-
-<section class="nevado franja">
-  <div class="nevado-t">
-    <h2>Un Nevado del Tolima, pero hacia abajo</h2>
-    <p class="lead">Entre Ibagué y la cumbre hay 3.930 metros. Nuestros sondeos, puestos uno debajo del otro, suman más de <strong data-c="metros">4.000</strong>.</p>
-    <dl class="cifras">
-      <div><dt>sondeos</dt><dd>más de <b data-c="sondeos">1.100</b></dd></div>
-      <div><dt>apiques</dt><dd>más de <b data-c="apiques">440</b></dd></div>
-      <div><dt>líneas sísmicas</dt><dd>más de <b data-c="lineas">170</b></dd></div>
-      <div><dt>municipios del Tolima</dt><dd><b data-c="municipios">34</b> de 47</dd></div>
-    </dl>
-    <p class="nota">Son mínimos: salen de contar, uno por uno, los trabajos del archivo digital reciente. El archivo anterior, de varios teras, todavía falta sumarlo.</p>
-  </div>
-  <figure class="nevado-g"><div id="nevado"></div><figcaption>Alturas: 5.215 m s. n. m. la cumbre, según el Servicio Geológico Colombiano, y 1.285 m s. n. m. Ibagué.</figcaption></figure>
-</section>
-
-<section class="areas franja" id="servicios">
-  <div class="areas-in">
-    <div class="areas-i"><h2>Seis áreas, un solo equipo</h2><div class="areas-l" role="tablist" aria-label="Áreas de trabajo" aria-orientation="vertical"></div></div>
-    <div class="areas-e" id="escena"></div>
-    <div class="areas-d" id="detalle" role="tabpanel" tabindex="0"></div>
+    <div class="paso" data-de="38" data-a="72"><h2>Topografía y exploración</h2><p>Medimos el lote y perforamos hasta la profundidad que la obra necesita. En el camino se saca una muestra de cada capa.</p></div>
+    <div class="paso" data-de="90" data-a="118"><h2>Vías y pavimentos</h2><p>Un pavimento se diseña de abajo hacia arriba: la resistencia del terreno define el espesor de cada capa.</p></div>
+    <div class="paso" data-de="126" data-a="152"><h2>Acueducto y alcantarillado</h2><p>Las redes trabajan enterradas. El diseño tiene en cuenta la zanja, el relleno y el agua que ya hay en el terreno.</p></div>
+    <div class="paso" data-de="172" data-a="206"><h2>Laboratorio de suelos</h2><p>Las muestras se pesan, se secan, se tamizan y se cargan hasta que fallan. De ahí salen los datos con los que se calcula la obra.</p></div>
+    <div class="paso" data-de="218" data-a="244"><h2>Cimentaciones y estructuras</h2><p>Con esos datos se decide dónde apoyar la obra, a qué profundidad y con qué tipo de cimentación.</p></div>
+    <div class="paso roca-cifras" data-de="253" data-a="264"><h2>Más de <span class="cifra"><span data-c="metros">4.000</span> metros</span> perforados</h2>
+      <dl><div><dt>sondeos</dt><dd>Más de <span data-c="sondeos">1.100</span></dd></div><div><dt>apiques</dt><dd>Más de <span data-c="apiques">440</span></dd></div><div><dt>líneas sísmicas</dt><dd>Más de <span data-c="lineas">170</span></dd></div></dl></div>
+    <div class="hondo" aria-hidden="true"><p><b>0,0 m</b></p></div>
   </div>
 </section>
 
-<section class="obras franja">
-  <h2>El terreno, visto desde arriba</h2>
-  <p class="lead">Fotos de dron de proyectos de la empresa.</p>
-  <div class="obras-g">
-    <figure class="ve-a"><img src="img/sumapaz.webp" srcset="img/sumapaz-m.webp 900w, img/sumapaz.webp 1800w" sizes="(max-width: 760px) 100vw, 780px" width="1800" height="1269" alt="Río Sumapaz de color naranja entre dos orillas de bosque, visto desde el aire" loading="lazy"><figcaption><h3>Puente sobre el río Sumapaz, 2022</h3><p>Dos sondeos de 30,5 metros junto a los apoyos, para saber en qué se sostiene un puente al lado de un río cargado de sedimento.</p></figcaption></figure>
-    <figure class="ve-a"><img src="img/villarrica.webp" srcset="img/villarrica-m.webp 800w, img/villarrica.webp 1400w" sizes="(max-width: 760px) 100vw, 420px" width="1400" height="987" alt="Laderas doradas de Villarrica cruzadas por una vía clara, vistas desde el aire" loading="lazy"><figcaption><h3>Lote para un hospital, Villarrica, 2024</h3><p>Una capa blanda escondida puede mandar sobre toda la ladera. Aquí se buscó con sondeos y ondas sísmicas.</p></figcaption></figure>
-    <figure class="ve-a"><img src="img/planadas.webp" srcset="img/planadas-m.webp 800w, img/planadas.webp 1400w" sizes="(max-width: 760px) 100vw, 500px" width="1400" height="1107" alt="Cultivos y árboles en una ladera de Planadas, vistos desde el aire" loading="lazy"><figcaption><h3>Ladera junto a un colegio, Planadas, 2024</h3><p>Los árboles hacen parte de la solución: sus raíces cosen el suelo. Por eso se recomendó conservarlos.</p></figcaption></figure>
-    <figure class="ve-a"><img src="img/rioblanco.webp" srcset="img/rioblanco-m.webp 800w, img/rioblanco.webp 1400w" sizes="(max-width: 760px) 100vw, 700px" width="1400" height="1039" alt="Masa de suelo desprendida junto a una vía en Rioblanco, vista desde el aire" loading="lazy"><figcaption><h3>Ladera en movimiento, Rioblanco, 2026</h3><p>El orden importa: se le da salida al agua, se empieza por las pilas de abajo y después se levantan los muros.</p></figcaption></figure>
-  </div>
-  <a class="boton oscuro" href="proyectos.html">Ver proyectos</a>
+<section class="tramo" id="simulaciones">
+  <h2>Así falla el terreno</h2>
+  <p class="lead">Simulaciones de INGEOTOL en tres dimensiones. El movimiento del suelo está calculado por computador, capa por capa.</p>
 </section>
 
-<section class="lab franja" id="laboratorio">
-  <div class="lab-t"><h2>Del terreno al laboratorio</h2><p class="lead">Una decisión de diseño empieza con un pedazo de suelo bien sacado, bien rotulado y bien ensayado.</p></div>
-  <ol class="lab-f" tabindex="0" aria-label="Recorrido de una muestra">
-    <li><img src="img/perforadora.webp" srcset="img/perforadora-m.webp 700w, img/perforadora.webp 1200w" sizes="460px" width="1200" height="1047" alt="Equipo de perforación armado en un lote urbano" loading="lazy"><h3>Perforar</h3><p>La máquina baja por tramos y en cada uno saca una muestra.</p></li>
-    <li><img src="img/muestra-campo.webp" srcset="img/muestra-campo-m.webp 700w, img/muestra-campo.webp 1200w" sizes="600px" width="1200" height="804" alt="Muestra de suelo dentro del muestreador, junto a su rótulo escrito a mano" loading="lazy"><h3>Rotular</h3><p>Cada muestra lleva su sondeo, su profundidad y los golpes que costó sacarla.</p></li>
-    <li><img src="img/muestra-shelby.webp" srcset="img/muestra-shelby-m.webp 700w, img/muestra-shelby.webp 1200w" sizes="520px" width="1200" height="936" alt="Cilindro de suelo de Rioblanco con su etiqueta de laboratorio" loading="lazy"><h3>Recibir</h3><p>En el laboratorio recibe un número propio, para no perderle el rastro.</p></li>
-    <li><img src="img/nucleo-concreto.webp" srcset="img/nucleo-concreto-m.webp 700w, img/nucleo-concreto.webp 1000w" sizes="380px" width="1000" height="1100" alt="Núcleo de concreto entre los platos de la prensa" loading="lazy"><h3>Ensayar</h3><p>Suelos, rocas y concretos se cargan hasta saber cuánto resisten.</p></li>
-    <li><img src="img/cono-arena.webp" srcset="img/cono-arena-m.webp 700w, img/cono-arena.webp 1000w" sizes="380px" width="1000" height="1110" alt="Cono de arena rojo sobre su placa, en una obra" loading="lazy"><h3>Comprobar en obra</h3><p>El cono de arena dice si un relleno quedó bien compactado.</p></li>
-  </ol>
-</section>
+<section class="escena" data-estado="inicio" aria-labelledby="e-pisos">
+  <video class="activo" data-src="video/pisos.mp4" data-cortes="1.08 2.16 3.25 8.5" poster="img/pisos.webp" width="1600" height="900" muted playsinline preload="none" aria-label="Una casa a la que se le suman pisos hasta que el relleno donde se apoya cede y la casa se inclina"></video>
 
-<section class="perfilio franja" id="perfilio">
-  <div class="perfilio-in">
-    <div class="perfilio-f" id="perfilio-figura"></div>
-    <div class="perfilio-t">
-      <h2>Pregúntele a Perfilio</h2>
-      <p class="globo-habla" id="respuesta" role="status"></p>
-      <div class="preguntas" id="preguntas"></div>
-      <a class="enlace" href="aprender.html">Abrir las lecciones <svg class="ic" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></a>
-    </div>
+  <div class="escena-t">
+    <div><h3 id="e-pisos">Súmele pisos a esta casa</h3>
+      <div class="frases" aria-live="polite">
+        <p data-v="0" data-t="0">Un piso, sobre un lote que alguien rellenó hace años.</p>
+        <p data-v="0" data-t="1">Dos pisos. El relleno se comprime y nadie lo nota.</p>
+        <p data-v="0" data-t="2.1">Tres. Un lado de la casa ya baja más que el otro.</p>
+        <p data-v="0" data-t="3.2">Cuatro. Y todavía falta uno.</p>
+        <p data-v="0" data-t="4.4">El relleno cede. La casa está completa; lo que falló fue el suelo.</p>
+        <p data-v="0" data-t="8.3">En un lote de Ibagué, un sondeo encontró terreno duro a 2 metros y otro, suelo flojo a 6. <a href="proyectos.html#torre">Vea cómo se resolvió</a></p>
+        <p data-v="1" data-t="0">El mismo lote, esta vez con estudio de suelos.</p>
+        <p data-v="1" data-t="4.4">Los pilotes atraviesan el relleno y la arcilla blanda, y apoyan los cinco pisos en gravas firmes.</p>
+      </div></div>
+    <div class="mandos"><button class="boton accion" type="button" data-t="Sumar un piso"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg><span>Sumar un piso</span></button></div>
   </div>
 </section>
 
-<section class="nosotros" id="nosotros">
-  <img class="nosotros-i" src="img/corte-roca.webp" srcset="img/corte-roca-m.webp 900w, img/corte-roca.webp 1600w" sizes="100vw" width="1600" height="900" alt="Vía en construcción al pie de un corte de roca protegido" loading="lazy">
-  <div class="nosotros-in">
-    <div>
-      <h2>Más historia de la que cabe en un mapa</h2>
-      <p>INGEOTOL es Ingeniería Geotécnica del Tolima: un equipo de Ibagué que estudia el terreno antes de que llegue la obra, y que acompaña el diseño y el control de calidad.</p>
-      <p>Lo que se ve en esta página es solo el archivo digital reciente, el que ya se pudo rastrear proyecto por proyecto. Detrás hay años de trabajo anterior, en un archivo de varios teras que todavía falta sumar.</p>
-    </div>
-    <div class="sede">
-      <h3>Sede en Ibagué</h3>
-      <p>Cra. 8 Sur No. 50-03, Oficina 5<br>Sector Mirolindo</p>
-      <a class="enlace" href="https://www.google.com/maps/search/?api=1&amp;query=Carrera%208%20Sur%20%2350-03%2C%20Ibagu%C3%A9%2C%20Tolima" target="_blank" rel="noopener noreferrer"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M128,64a40,40,0,1,0,40,40A40,40,0,0,0,128,64Zm0,64a24,24,0,1,1,24-24A24,24,0,0,1,128,128Zm0-112a88.1,88.1,0,0,0-88,88c0,31.4,14.51,64.68,42,96.25a254.19,254.19,0,0,0,41.45,38.3,8,8,0,0,0,9.18,0A254.19,254.19,0,0,0,174,200.25c27.45-31.57,42-64.85,42-96.25A88.1,88.1,0,0,0,128,16Zm0,206c-16.53-13-72-60.75-72-118a72,72,0,0,1,144,0C200,161.23,144.53,209,128,222Z"/></svg> Cómo llegar</a>
-      <a class="enlace" href="tel:+576085159784"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M222.37,158.46l-47.11-21.11-.13-.06a16,16,0,0,0-15.17,1.4,8.12,8.12,0,0,0-.75.56L134.87,160c-15.42-7.49-31.34-23.29-38.83-38.51l20.78-24.71c.2-.25.39-.5.57-.77a16,16,0,0,0,1.32-15.06l0-.12L97.54,33.64a16,16,0,0,0-16.62-9.52A56.26,56.26,0,0,0,32,80c0,79.4,64.6,144,144,144a56.26,56.26,0,0,0,55.88-48.92A16,16,0,0,0,222.37,158.46ZM176,208A128.14,128.14,0,0,1,48,80,40.2,40.2,0,0,1,82.87,40a.61.61,0,0,0,0,.12l21,47L83.2,111.86a6.13,6.13,0,0,0-.57.77,16,16,0,0,0-1,15.7c9.06,18.53,27.73,37.06,46.46,46.11a16,16,0,0,0,15.75-1.14,8.44,8.44,0,0,0,.74-.56L168.89,152l47,21.05h0s.08,0,.11,0A40.21,40.21,0,0,1,176,208Z"/></svg> (608) 515 9784</a>
-      <a class="enlace" href="https://wa.me/573043384240" target="_blank" rel="noopener noreferrer"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M187.58,144.84l-32-16a8,8,0,0,0-8,.5l-14.69,9.8a40.55,40.55,0,0,1-16-16l9.8-14.69a8,8,0,0,0,.5-8l-16-32A8,8,0,0,0,104,64a40,40,0,0,0-40,40,88.1,88.1,0,0,0,88,88,40,40,0,0,0,40-40A8,8,0,0,0,187.58,144.84ZM152,176a72.08,72.08,0,0,1-72-72A24,24,0,0,1,99.29,80.46l11.48,23L101,118a8,8,0,0,0-.73,7.51,56.47,56.47,0,0,0,30.15,30.15A8,8,0,0,0,138,155l14.61-9.74,23,11.48A24,24,0,0,1,152,176ZM128,24A104,104,0,0,0,36.18,176.88L24.83,210.93a16,16,0,0,0,20.24,20.24l34.05-11.35A104,104,0,1,0,128,24Zm0,192a87.87,87.87,0,0,1-44.06-11.81,8,8,0,0,0-6.54-.67L40,216,52.47,178.6a8,8,0,0,0-.66-6.54A88,88,0,1,1,128,216Z"/></svg> 304 338 4240</a>
-    </div>
+<section class="escena" data-estado="inicio" aria-labelledby="e-ladera">
+  <video class="activo" data-src="video/ladera.mp4" data-cortes="9.5" poster="img/ladera.webp" width="1600" height="900" muted playsinline preload="none" aria-label="Una ladera que se moja con la lluvia, se desprende y tapa la vía que tiene debajo"></video>
+  <div class="escena-t">
+    <div><h3 id="e-ladera">Haga llover sobre la montaña</h3>
+      <div class="frases" aria-live="polite">
+        <p data-v="0" data-t="0">Una ladera cortada para abrir la vía, con casas arriba y abajo.</p>
+        <p data-v="0" data-t="1">El agua entra por la superficie y baja hasta encontrar la roca.</p>
+        <p data-v="0" data-t="3">El suelo mojado pesa más y se sostiene menos.</p>
+        <p data-v="0" data-t="4.9">La ladera se desprende y se lleva la vía.</p>
+        <p data-v="0" data-t="9">En la vía Cunday - Villarrica, lo que movía el terreno era el agua lluvia mal conducida. <a href="proyectos.html#villarrica">Conozca el caso</a></p>
+      </div></div>
+    <div class="mandos"><button class="boton accion" type="button" data-t="Que llueva"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M158.66,196.44l-32,48a8,8,0,1,1-13.32-8.88l32-48a8,8,0,0,1,13.32,8.88ZM232,92a76.08,76.08,0,0,1-76,76H132.28l-29.62,44.44a8,8,0,1,1-13.32-8.88L113.05,168H76A52,52,0,0,1,76,64a53.26,53.26,0,0,1,8.92.76A76.08,76.08,0,0,1,232,92Zm-16,0A60.06,60.06,0,0,0,96,88.46a8,8,0,0,1-16-.92q.21-3.66.77-7.23A38.11,38.11,0,0,0,76,80a36,36,0,0,0,0,72h80A60.07,60.07,0,0,0,216,92Z"/></svg><span>Que llueva</span></button></div>
   </div>
 </section>
 
-<section class="cotizar franja" id="cotizar">
+
+
+<section class="tramo" id="proyectos">
+  <h2>Terreno real, obras reales</h2>
+  <p class="lead">Imágenes tomadas con dron durante los estudios. <a class="enlace" href="proyectos.html">Todos los proyectos</a></p>
+</section>
+<div class="casos">
+  <article class="caso">
+    <video data-fondo="video/via-dron.mp4" poster="img/via-dron.webp" width="1280" height="720" muted loop playsinline preload="none" aria-label="Vía de montaña entre Cunday y Villarrica vista desde el aire"></video>
+    <div class="caso-t"><h3>Cuatro sectores inestables en tres kilómetros</h3><p>Once perforaciones para entender por qué la vía perdía el carril. Se propuso una obra distinta en cada punto: muros, una pantalla sobre pilas y un paso de agua que además levanta la calzada.</p><p class="lugar">Vía Cunday - Villarrica, 2019 a 2023</p></div>
+  </article>
+  <article class="caso lado">
+    <img src="img/sumapaz.webp" srcset="img/sumapaz-m.webp 900w, img/sumapaz.webp 1800w" sizes="(max-width: 860px) 100vw, 60vw" width="1800" height="1269" alt="Río Sumapaz crecido, de color café, visto desde el aire" loading="lazy">
+    <div class="caso-t"><h3>30 metros bajo la orilla del Sumapaz</h3><p>Dos sondeos de 30,5 metros, ondas sísmicas y ensayos de laboratorio para conocer el terreno que recibe un puente metálico entre Cundinamarca y Tolima.</p><p class="lugar">Puente sobre el río Sumapaz, 2022</p></div>
+  </article>
+  <article class="caso">
+    <video data-fondo="video/quebrada-dron.mp4" poster="img/quebrada-dron.webp" width="1280" height="720" muted loop playsinline preload="none" aria-label="Quebrada de montaña con grandes piedras, en Planadas, vista desde el aire"></video>
+    <div class="caso-t"><h3>Una roca de 5 centímetros que cargó 15 toneladas</h3><p>Ese fue el resultado de uno de los núcleos sacados junto a la quebrada. El laboratorio siguió en la obra, con el diseño de la mezcla y el control del concreto.</p><p class="lugar">Puente en Planadas, 2023</p></div>
+  </article>
+</div>
+
+<section class="tramo" id="laboratorio">
+  <h2>Del terreno al resultado</h2>
+  <p class="lead">Lo que sale del hueco llega al laboratorio con nombre, profundidad y fecha.</p>
+  <div class="tira" tabindex="0" role="region" aria-label="Fotos de campo y laboratorio">
+    <figure><img src="img/perforadora.webp" width="1200" height="1047" alt="Equipo de perforación sobre un entablado de madera en un lote de Ibagué" loading="lazy"><figcaption><b>Perforar</b>El equipo baja por el terreno y va sacando el suelo capa por capa.</figcaption></figure>
+    <figure><img src="img/muestra-campo.webp" width="1200" height="804" alt="Muestra de suelo café dentro de una media caña metálica, con su rótulo de profundidad" loading="lazy"><figcaption><b>Identificar</b>Cada muestra queda marcada con el sondeo y la profundidad de donde salió.</figcaption></figure>
+    <figure><img src="img/cono-arena.webp" width="1000" height="1110" alt="Ensayo de cono de arena sobre un terreno compactado" loading="lazy"><figcaption><b>Medir en obra</b>Con el cono de arena se revisa si un relleno quedó bien compactado.</figcaption></figure>
+    <figure><img src="img/muestra-shelby.webp" width="1200" height="936" alt="Cilindro de suelo rojizo intacto sobre una mesa de laboratorio" loading="lazy"><figcaption><b>Conservar</b>Una muestra intacta guarda la humedad y la forma que tenía bajo tierra.</figcaption></figure>
+    <figure><img src="img/nucleo-concreto.webp" width="1000" height="1100" alt="Núcleo de concreto en una prensa de laboratorio" loading="lazy"><figcaption><b>Cargar hasta que falle</b>La prensa muestra cuánto resiste de verdad el concreto o la roca.</figcaption></figure>
+  </div>
+</section>
+
+<section class="tramo cotiza" id="cotizar">
   <h2>Cuéntenos qué va a construir</h2>
-  <form class="cot" id="cot" novalidate>
-    <fieldset class="cot-tipos"><legend>¿De qué se trata?</legend><div id="tipos"></div></fieldset>
-    <div class="cot-guia" id="guia" aria-live="polite"></div>
-    <div class="cot-datos">
-      <p class="campo"><label for="nombre">Su nombre</label><input id="nombre" name="nombre" maxlength="80" autocomplete="name" required><span class="error" id="e-nombre"></span></p>
-      <p class="campo"><label for="lugar">Municipio de la obra</label><input id="lugar" name="lugar" maxlength="60" list="municipios" autocomplete="off" required><span class="error" id="e-lugar"></span></p>
-      <datalist id="municipios"></datalist>
-      <p class="campo"><label for="quien">Usted es</label><select id="quien" name="quien"><option>Propietario</option><option>Constructora o arquitecto</option><option>Entidad pública o consorcio</option><option>Estudiante o docente</option></select></p>
-      <p class="campo ancho"><label for="cuento">Qué necesita</label><textarea id="cuento" name="cuento" rows="4" maxlength="700"></textarea><span class="ayuda">Por ejemplo: casa de dos pisos en un lote de 120 m² con pendiente.</span></p>
-      <p class="campo ancho acepto"><label><input type="checkbox" id="acepto" name="acepto" required><span>Autorizo a INGEOTOL a usar estos datos para responderme, según su <a href="legal.html#datos">política de datos personales</a>.</span></label><span class="error" id="e-acepto"></span></p>
-      <div class="ancho botones"><button class="boton" type="submit" value="wa"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M187.58,144.84l-32-16a8,8,0,0,0-8,.5l-14.69,9.8a40.55,40.55,0,0,1-16-16l9.8-14.69a8,8,0,0,0,.5-8l-16-32A8,8,0,0,0,104,64a40,40,0,0,0-40,40,88.1,88.1,0,0,0,88,88,40,40,0,0,0,40-40A8,8,0,0,0,187.58,144.84ZM152,176a72.08,72.08,0,0,1-72-72A24,24,0,0,1,99.29,80.46l11.48,23L101,118a8,8,0,0,0-.73,7.51,56.47,56.47,0,0,0,30.15,30.15A8,8,0,0,0,138,155l14.61-9.74,23,11.48A24,24,0,0,1,152,176ZM128,24A104,104,0,0,0,36.18,176.88L24.83,210.93a16,16,0,0,0,20.24,20.24l34.05-11.35A104,104,0,1,0,128,24Zm0,192a87.87,87.87,0,0,1-44.06-11.81,8,8,0,0,0-6.54-.67L40,216,52.47,178.6a8,8,0,0,0-.66-6.54A88,88,0,1,1,128,216Z"/></svg> Enviar por WhatsApp</button><button class="boton oscuro" type="submit" value="mail"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z"/></svg> Enviar por correo</button></div>
-      <p class="nota ancho">El mensaje se abre en su WhatsApp o en su correo y sale cuando usted lo envía. Esta página no guarda lo que escribe.</p>
-    </div>
-  </form>
+  <p class="lead">Cuatro respuestas y el mensaje queda listo para enviarlo por WhatsApp o por correo.</p>
+  <div class="cotiza-g">
+    <form class="cotiza-f" novalidate>
+      <fieldset class="pregunta" data-p="obra"><legend>¿Qué necesita estudiar?</legend>
+        <div class="obras">
+          <button type="button" data-v="un estudio de suelos para una casa o un edificio"><span><img src="img/q-casa.webp" width="480" height="360" alt="" loading="lazy"></span><b>Casa o edificio</b></button>
+          <button type="button" data-v="un estudio para una vía o un pavimento"><span><img src="img/q-via.webp" width="480" height="360" alt="" loading="lazy"></span><b>Vía o pavimento</b></button>
+          <button type="button" data-v="un estudio para un puente"><span><img src="img/q-puente.webp" width="480" height="360" alt="" loading="lazy"></span><b>Puente</b></button>
+          <button type="button" data-v="revisar una ladera o un muro"><span><img src="img/q-ladera.webp" width="480" height="360" alt="" loading="lazy"></span><b>Ladera o muro</b></button>
+          <button type="button" data-v="un estudio para acueducto o alcantarillado"><span><img src="img/q-agua.webp" width="480" height="360" alt="" loading="lazy"></span><b>Acueducto o alcantarillado</b></button>
+          <button type="button" data-v="ensayos de laboratorio"><span><img src="img/q-laboratorio.webp" width="480" height="360" alt="" loading="lazy"></span><b>Ensayos de laboratorio</b></button>
+        </div></fieldset>
+      <fieldset class="pregunta" data-p="lugar" hidden><legend>¿Dónde queda?</legend>
+        <div class="campo"><label for="municipio">Municipio</label><input id="municipio" list="municipios" maxlength="60" autocomplete="address-level2"><datalist id="municipios"></datalist><p class="mal" id="municipio-mal" role="alert"></p></div>
+        <div class="campo"><label for="barrio">Barrio, vereda o sector</label><input id="barrio" maxlength="80" autocomplete="off"><small>Si no lo sabe, déjelo vacío.</small></div>
+        <div class="botones"><button class="boton" type="button" data-sigue>Continuar</button></div></fieldset>
+      <fieldset class="pregunta" data-p="punto" hidden><legend>¿En qué va el proyecto?</legend>
+        <div class="opciones">
+          <button type="button" data-v="Tengo el lote y todavía no hay diseños.">Tengo el lote<svg class="ic" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></button>
+          <button type="button" data-v="Ya tengo los diseños.">Ya tengo los diseños<svg class="ic" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></button>
+          <button type="button" data-v="Me pidieron el estudio para la licencia.">Me lo pidieron para la licencia<svg class="ic" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></button>
+          <button type="button" data-v="Es para una licitación o un contrato público.">Es para una licitación<svg class="ic" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></button>
+          <button type="button" data-v="Hay grietas o el terreno se está moviendo." data-ojo>Hay grietas o el terreno se mueve<svg class="ic" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></button>
+        </div></fieldset>
+      <fieldset class="pregunta" data-p="quien" hidden><legend>¿A quién le respondemos?</legend>
+        <p class="mal" id="ojo" hidden>Si ve grietas nuevas o el terreno se mueve rápido, aléjese y avise a los bomberos o a la Defensa Civil de su municipio antes de escribirnos.</p>
+        <div class="campo"><label for="nombre">Su nombre o el de su empresa</label><input id="nombre" maxlength="80" autocomplete="name"><p class="mal" id="nombre-mal" role="alert"></p></div>
+        <div class="campo"><label for="mas">Algo más que debamos saber</label><textarea id="mas" maxlength="400" rows="3"></textarea><small>Por ejemplo: número de pisos, área del lote o fecha en que lo necesita.</small></div>
+        <label class="permiso"><input type="checkbox" id="permiso"><span>Autorizo a INGEOTOL a usar estos datos para responderme, según su <a href="legal.html#datos">política de datos personales</a>.</span></label><p class="mal" id="permiso-mal" role="alert"></p>
+        <div class="botones"><a class="boton" id="por-whatsapp" href="https://wa.me/573043384240" target="_blank" rel="noopener noreferrer"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M187.58,144.84l-32-16a8,8,0,0,0-8,.5l-14.69,9.8a40.55,40.55,0,0,1-16-16l9.8-14.69a8,8,0,0,0,.5-8l-16-32A8,8,0,0,0,104,64a40,40,0,0,0-40,40,88.1,88.1,0,0,0,88,88,40,40,0,0,0,40-40A8,8,0,0,0,187.58,144.84ZM152,176a72.08,72.08,0,0,1-72-72A24,24,0,0,1,99.29,80.46l11.48,23L101,118a8,8,0,0,0-.73,7.51,56.47,56.47,0,0,0,30.15,30.15A8,8,0,0,0,138,155l14.61-9.74,23,11.48A24,24,0,0,1,152,176ZM128,24A104,104,0,0,0,36.18,176.88L24.83,210.93a16,16,0,0,0,20.24,20.24l34.05-11.35A104,104,0,1,0,128,24Zm0,192a87.87,87.87,0,0,1-44.06-11.81,8,8,0,0,0-6.54-.67L40,216,52.47,178.6a8,8,0,0,0-.66-6.54A88,88,0,1,1,128,216Z"/></svg>Enviar por WhatsApp</a><a class="boton linea" id="por-correo" href="mailto:ingeotol@gmail.com"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z"/></svg>Enviar por correo</a></div>
+        <p class="nota" id="enviado" role="status"></p></fieldset>
+    </form>
+    <aside class="chat" aria-label="Su mensaje">
+      <h3>Su mensaje para INGEOTOL</h3>
+      <p class="burbuja" id="mensaje"></p>
+      <p class="nota">Una foto del lote y la ubicación en el chat ayudan a responder más rápido.</p>
+    </aside>
+  </div>
 </section>
+
+
 </main>
 <footer class="pie">
-  <svg class="estratos" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path class="e-ver" d="M0 26C180 4 330 44 560 30S980 2 1160 22 1360 34 1440 18V120H0Z"/><path class="e-caf" d="M0 58C210 38 380 74 620 60S1010 36 1190 56 1370 66 1440 50V120H0Z"/><path class="e-agu" d="M0 90C230 74 420 106 660 92S1040 70 1210 88 1380 96 1440 84V120H0Z"/></svg>
+  <img class="pie-roca" src="img/roca.webp" width="1600" height="900" alt="" loading="lazy">
   <div class="pie-in">
-    <div class="pie-marca"><img src="img/logo-claro.svg" width="371" height="86" alt="INGEOTOL" loading="lazy"><p>Hecho con esmero, desde el suelo.</p></div>
+    <img class="pie-logo" src="img/logo-claro.svg" width="371" height="86" alt="INGEOTOL" loading="lazy">
     <address>
-      <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Carrera%208%20Sur%20%2350-03%2C%20Ibagu%C3%A9%2C%20Tolima" target="_blank" rel="noopener noreferrer">Cra. 8 Sur No. 50-03, Oficina 5<br>Ibagué, Tolima</a></p>
-      <p><a href="https://wa.me/573043384240" target="_blank" rel="noopener noreferrer">WhatsApp 304 338 4240</a><br><a href="tel:+573013710504">Celular 301 371 0504</a><br><a href="tel:+576085159784">Fijo (608) 515 9784</a><br><a href="mailto:ingeotol@gmail.com">ingeotol@gmail.com</a></p>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Carrera%208%20Sur%20%2350-03%2C%20Ibagu%C3%A9%2C%20Tolima" target="_blank" rel="noopener noreferrer">Cra. 8 Sur No. 50-03, Oficina 5<br>Ibagué, Tolima</a>
     </address>
-    <nav aria-label="Legal">
+    <p class="pie-tel"><a href="https://wa.me/573043384240" target="_blank" rel="noopener noreferrer">WhatsApp 304 338 4240</a><a href="tel:+573013710504">Celular 301 371 0504</a><a href="tel:+576085159784">Fijo (608) 515 9784</a><a href="mailto:ingeotol@gmail.com">ingeotol@gmail.com</a></p>
+    <nav class="pie-legal" aria-label="Legal">
       <a href="legal.html#terminos">Términos de uso</a>
       <a href="legal.html#datos">Datos personales</a>
       <a href="legal.html#cookies">Cookies</a>
       <a href="legal.html#aviso">Aviso legal</a>
     </nav>
+    <p class="pie-fin">INGEOTOL S.A.S. Ingeniería Geotécnica del Tolima. NIT 901.035.664-1</p>
   </div>
-  <p class="pie-fin">INGEOTOL S.A.S. Ingeniería Geotécnica del Tolima. NIT 901.035.664-1</p>
 </footer>
 <aside class="aviso" aria-label="Aviso de privacidad" hidden>
-  <p>Esta página no usa cookies de rastreo. Solo guarda en su navegador sus preferencias. <a href="legal.html#cookies">Ver política</a></p>
+  <p>Esta página no usa cookies de rastreo. <a href="legal.html#cookies">Ver política</a></p>
   <button class="boton" type="button">Entendido</button>
 </aside>
 </body>
