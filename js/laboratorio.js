@@ -34,7 +34,7 @@
     dice(); anda();
   };
   const cambia = id => {
-    quita(); base.pause(); E = prepara(id); temas.forEach(t => t.setAttribute('aria-selected', t.id === id)); $$('.guion', L).forEach(x => x.hidden = x !== E.guion); $$('.res, .guion .botones', E.guion).forEach(x => x.hidden = true);
+    quita(); base.pause(); E = prepara(id); temas.forEach(t => t.setAttribute('aria-selected', t.id === id)); { const t = temas.find(t => t.id === id), f = t.parentElement; if (f.scrollWidth > f.clientWidth) f.scrollTo({ left: f.scrollLeft + t.getBoundingClientRect().left - f.getBoundingClientRect().left - 20, behavior: QUIETO ? 'auto' : 'smooth' }) } $$('.guion', L).forEach(x => x.hidden = x !== E.guion); $$('.res, .guion .botones', E.guion).forEach(x => x.hidden = true);
     medida.lastChild.textContent = E.guion.dataset.medida; carga(); capitulo(0);
   };
   const pregunta = () => {
