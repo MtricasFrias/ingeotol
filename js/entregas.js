@@ -1,6 +1,6 @@
 /* Demostración de la zona de entregas. Todo pasa en esta página: no se envía ni se guarda nada. Las hojas son del puente de Flandes, sin nombres ni resultados. */
 (() => {
-  const EJEMPLO = { codigo: 'FLA7-K2M9', correo: 'cliente@ejemplo.co' }, z = $('.entrega'), v = $('.vitrina video'), ORDEN = ['entrar', 'verificar', 'paquete', 'libre'], CORTE = { entrar: 0, verificar: 0, paquete: 46 / 24, libre: 150 / 24 };
+  const EJEMPLO = { codigo: 'FLA7-K2M9', correo: 'cliente@ejemplo.co' }, z = $('.entrega'), v = $('.vitrina video'), ORDEN = ['entrar', 'verificar', 'revision', 'pago', 'libre'], CORTE = { entrar: 0, verificar: 0, revision: 46 / 24, pago: 46 / 24, libre: 150 / 24 };
   const codigo = $('#codigo'), correo = $('#correo-e'), clave = $('#clave'); let clavePaso = '', fallos = 0, quien = '', hasta = 0;
   // la vitrina corre hasta el punto que corresponde a cada paso
   const mueve = t => { hasta = t; if (QUIETO || t < v.currentTime - .03) { v.pause(); v.currentTime = t } else if (t > v.currentTime + .03) v.play().then(cuida).catch(() => { v.currentTime = hasta }) };
@@ -21,8 +21,32 @@
     mal.textContent = ''; fallos = 0; quien = correo.value.trim(); clavePaso = String(crypto.getRandomValues(new Uint32Array(1))[0] % 900000 + 100000); $('#usa-codigo').textContent = clavePaso.slice(0, 3) + ' ' + clavePaso.slice(3); clave.value = ''; va('verificar');
   });
   $('#usa-codigo').addEventListener('click', () => { clave.value = clavePaso; $('#mal-v').textContent = ''; $('[data-e=verificar] [type=submit]').focus() });
-  $('[data-e=verificar]').addEventListener('submit', e => { e.preventDefault(); if (clave.value.replace(/\D/g, '') !== clavePaso) { $('#mal-v').textContent = 'Ese código no coincide. Revise el mensaje de ejemplo.'; return tiembla(e.target) } $('#mal-v').textContent = ''; clavePaso = ''; va('paquete') });
-  $('#ampliar').addEventListener('click', () => $('#grande').showModal()); $('#grande').addEventListener('click', () => $('#grande').close());
+  $('[data-e=verificar]').addEventListener('submit', e => { e.preventDefault(); if (clave.value.replace(/\D/g, '') !== clavePaso) { $('#mal-v').textContent = 'Ese código no coincide. Revise el mensaje de ejemplo.'; return tiembla(e.target) } $('#mal-v').textContent = ''; clavePaso = ''; va('revision') });
+  // la vista protegida: las hojas ya vienen borrosas y marcadas, aquí solo se pasan. Cada una: [número de hoja, título]
+  const VISTAS = {
+    plano: { n: 'Plano', de: 1, h: [[1, 'Ubicación de los sondeos y la línea sísmica']] },
+    informe: { n: 'Informe', de: 40, h: [[1, 'Portada'], [2, 'Índice'], [6, 'Localización'], [7, 'Geología de la zona'], [14, 'Exploración en campo'], [17, 'Clasificación de los suelos'], [22, 'Perfil del suelo'], [25, 'Capacidad de los pilotes'], [31, 'Respuesta ante cargas laterales']] },
+    ensayos: { n: 'Ensayos', de: 43, h: [[1, 'Clasificación, sondeo 1'], [12, 'Clasificación, sondeo 2'], [25, 'Corte directo, lecturas'], [27, 'Corte directo, curvas'], [31, 'Corte directo, curvas'], [34, 'Corte directo, curvas'], [42, 'Gravedad específica']] },
+    fotos: { n: 'Fotos', de: 7, h: [[1, 'Muestras recuperadas'], [3, 'Muestras recuperadas'], [5, 'Cajas de muestras'], [7, 'Sitio de trabajo']] }
+  };
+  const visor = $('#visor'), mesa = $('.v-mesa', visor), tira = $('.v-tira', visor), zoom = $('#v-zoom'), ruta = (d, i) => `img/vista-${d}-${i + 1}.webp`; let doc = 'plano', hoja = 0, x0 = 0;
+  const acerca = (si, x = .5, y = .4) => { mesa.classList.toggle('cerca', si); zoom.textContent = si ? 'Alejar' : 'Acercar'; const m = mesa.firstElementChild; if (si) mesa.scrollTo(m.offsetWidth * x - mesa.clientWidth / 2, m.offsetHeight * y - mesa.clientHeight / 2) };
+  const pinta = (i, lado = 1) => {
+    const V = VISTAS[doc]; hoja = (i + V.h.length) % V.h.length; const [n, t] = V.h[hoja], m = doc === 'plano' ? new Image(1500, 904) : new Image(900, 1165); acerca(false); m.src = ruta(doc, hoja); m.alt = `${V.n}, hoja ${n}: ${t}. Borrosa y con marca de agua.`; m.style.setProperty('--lado-h', lado); mesa.replaceChildren(m);
+    $('.v-pie b', visor).textContent = t; $('.v-pie span', visor).textContent = V.de === 1 ? 'Hoja única' : `Hoja ${n} de ${V.de}`; $$('.v-mueve', visor).forEach(b => b.hidden = V.h.length < 2);
+    $$('button', tira).forEach((b, k) => { k === hoja ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'); if (k === hoja) b.scrollIntoView({ block: 'nearest', inline: 'nearest' }) });
+  };
+  const muestra = d => {
+    doc = d; $$('[data-doc-v]', visor).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.docV === d)));
+    tira.replaceChildren(...VISTAS[d].h.map(([n], i) => { const l = document.createElement('li'), b = document.createElement('button'), m = d === 'plano' ? new Image(1500, 904) : new Image(900, 1165); b.type = 'button'; m.src = ruta(d, i); m.alt = `Hoja ${n}`; b.append(m); b.addEventListener('click', () => pinta(i, i < hoja ? -1 : 1)); l.append(b); return l }));
+    if (!visor.open) visor.showModal(); pinta(0);
+  };
+  $$('[data-ver]').forEach(b => b.addEventListener('click', () => muestra(b.dataset.ver))); $$('[data-doc-v]').forEach(b => b.addEventListener('click', () => muestra(b.dataset.docV)));
+  $$('.v-mueve', visor).forEach(b => b.addEventListener('click', () => pinta(hoja + +b.dataset.v, +b.dataset.v))); $('.v-cierra').addEventListener('click', () => visor.close()); visor.addEventListener('click', e => { if (e.target === visor) visor.close() });
+  visor.addEventListener('keydown', e => { const s = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (s && VISTAS[doc].h.length > 1 && !mesa.classList.contains('cerca')) { e.preventDefault(); pinta(hoja + s, s) } });
+  zoom.addEventListener('click', () => acerca(!mesa.classList.contains('cerca'))); mesa.addEventListener('click', e => { if (e.target.tagName !== 'IMG') return; const r = e.target.getBoundingClientRect(); acerca(!mesa.classList.contains('cerca'), (e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height) });
+  mesa.addEventListener('touchstart', e => { x0 = e.touches[0].clientX }, { passive: true }); mesa.addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 55 && VISTAS[doc].h.length > 1 && !mesa.classList.contains('cerca')) pinta(hoja - Math.sign(d), -Math.sign(d)) }, { passive: true });
+  $('#a-pago').addEventListener('click', () => va('pago')); $('#a-revisar').addEventListener('click', () => va('revision'));
   const DICE = { PSE: 'Se abre la página de su banco. INGEOTOL no ve su clave ni su saldo.', Tarjeta: 'Los datos se escriben en la página de la pasarela de pagos, nunca en la de INGEOTOL.', Transferencia: 'El paquete se libera cuando el banco confirma que el dinero llegó.' }, medio = () => $('#medio-t').textContent = DICE[$('[name=medio]:checked').value];
   $$('[name=medio]').forEach(r => r.addEventListener('change', medio)); medio();
   $('#pagar').addEventListener('click', e => { const b = e.currentTarget, t = $('span', b); b.classList.add('espera'); b.setAttribute('aria-disabled', 'true'); t.textContent = 'Confirmando el pago'; setTimeout(() => { b.classList.remove('espera'); b.removeAttribute('aria-disabled'); t.textContent = 'Pagar y liberar'; va('libre') }, 1700) });
