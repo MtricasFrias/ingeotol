@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex">
+<title>Subir un estudio | INGEOTOL</title>
+<meta name="description" content="Demostración de cómo INGEOTOL sube un estudio y le envía el código al cliente.">
+<meta name="theme-color" content="#eef1ef">
+<meta name="color-scheme" content="light">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CO">
+<meta property="og:site_name" content="INGEOTOL">
+<meta property="og:title" content="Subir un estudio | INGEOTOL">
+<meta property="og:description" content="Demostración de cómo INGEOTOL sube un estudio y le envía el código al cliente.">
+<meta property="og:image" content="https://mtricasfrias.github.io/ingeotol/img/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Una cuadra de barrio cortada para ver el suelo que tiene debajo">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/simbolo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icono-180.png">
+<link rel="preload" href="fuentes/geologica.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/estilo.css">
+<script src="js/sitio.js" defer></script>
+<link rel="stylesheet" href="css/entregas.css">
+<script src="js/paquetes.js" defer></script>
+<script src="js/subir.js" defer></script>
+</head>
+<body class="p-texto p-entregas">
+<a class="salto" href="#contenido">Ir al contenido</a>
+<header class="barra">
+  <a class="marca" href="index.html"><img src="img/logo.svg" width="371" height="86" alt="INGEOTOL, inicio"></a>
+  <button class="menu-boton" type="button" aria-expanded="false" aria-controls="menu"><span class="sr">Menú</span><svg class="ic" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/></svg><svg class="ic" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></button>
+  <nav class="menu" id="menu" aria-label="Principal">
+    <a href="index.html#simulaciones">Simulaciones</a>
+    <a href="proyectos.html">Proyectos</a>
+    <a href="index.html#laboratorio">Laboratorio</a>
+    <a href="aprender.html">Aprender</a>
+    <a href="entregas.html">Entregas</a>
+    <a class="boton" href="index.html#cotizar">Cotizar proyecto</a>
+  </nav>
+</header>
+<main id="contenido">
+<section class="entrega subir" data-paso="hojas" aria-label="Demostración de cómo se sube un estudio">
+  <header class="e-cab"><h1>Suba un estudio</h1><p class="lead">Suelte las hojas, diga para quién es y envíe el código. La vista protegida se arma sola.</p>
+    <p class="demo"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm16-40a8,8,0,0,1-8,8,16,16,0,0,1-16-16V128a8,8,0,0,1,0-16,16,16,0,0,1,16,16v40A8,8,0,0,1,144,176ZM112,84a12,12,0,1,1,12,12A12,12,0,0,1,112,84Z"/></svg><span>Demostración para INGEOTOL. Los archivos no salen de este computador.</span></p></header>
+  <div class="prensa"><label class="suelta" for="archivos"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M216,40H72A16,16,0,0,0,56,56V72H40A16,16,0,0,0,24,88V200a16,16,0,0,0,16,16H184a16,16,0,0,0,16-16V184h16a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM72,56H216v62.75l-10.07-10.06a16,16,0,0,0-22.63,0l-20,20-44-44a16,16,0,0,0-22.62,0L72,109.37ZM184,200H40V88H56v80a16,16,0,0,0,16,16H184Zm32-32H72V132l36-36,49.66,49.66a8,8,0,0,0,11.31,0L194.63,120,216,141.38V168ZM160,84a12,12,0,1,1,12,12A12,12,0,0,1,160,84Z"/></svg><b>Suelte aquí las hojas</b><span>o toque para escogerlas</span></label><input class="oculto" type="file" id="archivos" multiple accept="image/*"><canvas width="900" height="640" hidden aria-label="La hoja mientras se protege"></canvas></div>
+  <div class="panel">
+    <ol class="ruta" aria-label="Pasos"><li data-r="hojas" aria-current="step">Hojas</li><li data-r="cliente">Cliente</li><li data-r="codigo">Código</li></ol>
+
+    <div class="paso-e" data-e="hojas">
+      <h2>Las hojas del estudio</h2>
+      <p id="dice-h">En esta demostración sirven fotos e imágenes, hasta doce. La zona de verdad también recibirá PDF y planos de AutoCAD.</p>
+      <ul class="monton"></ul>
+      <p class="mal" id="mal-h" role="alert"></p>
+      <div class="botones"><button class="boton" type="button" id="sigue" disabled>Continuar</button><button class="boton linea" type="button" id="flandes">Usar el puente de Flandes</button></div>
+    </div>
+
+    <form class="paso-e" data-e="cliente" novalidate hidden>
+      <h2>¿Para quién es?</h2>
+      <div class="campo"><label for="s-proyecto">Proyecto</label><input id="s-proyecto" maxlength="70" autocomplete="off"></div>
+      <div class="campo"><label for="s-cliente">Cliente</label><input id="s-cliente" maxlength="70" autocomplete="off"></div>
+      <div class="campo"><label for="s-correo">Correo del cliente</label><input id="s-correo" type="email" maxlength="80" autocomplete="off" inputmode="email" aria-describedby="s-ayuda"><small id="s-ayuda">Solo con este correo se podrá abrir el paquete.</small><p class="mal" id="mal-c" role="alert"></p></div>
+      <div class="botones"><button class="boton" type="submit">Crear el paquete</button><button class="boton linea" type="button" id="atras-h">Volver a las hojas</button></div>
+    </form>
+
+    <div class="paso-e" data-e="codigo" hidden>
+      <h2>Listo para enviar</h2>
+      <p class="clave-g" id="clave-g"></p>
+      <p class="mensaje"><b>Mensaje para el cliente</b><span id="carta"></span></p>
+      <div class="botones"><button class="boton" type="button" id="copia">Copiar mensaje</button><a class="boton linea" id="como-cliente" href="entregas.html">Verlo como cliente</a><button class="boton linea" type="button" id="otro">Subir otro</button></div>
+      <p class="nota" id="copiado" role="status"></p>
+    </div>
+  </div>
+</section>
+
+<section class="tramo cuida guardados" hidden>
+  <h2>Paquetes de este computador</h2>
+  <p class="lead">Aquí se ve cuáles esperan el pago y cuáles ya se liberaron.</p>
+  <ul class="fila-p"></ul>
+</section>
+</main>
+<footer class="pie">
+  <img class="pie-roca" src="img/roca.webp" width="1600" height="900" alt="" loading="lazy">
+  <div class="pie-in">
+    <img class="pie-logo" src="img/logo-claro.svg" width="371" height="86" alt="INGEOTOL" loading="lazy">
+    <address>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Carrera%208%20Sur%20%2350-03%2C%20Ibagu%C3%A9%2C%20Tolima" target="_blank" rel="noopener noreferrer">Cra. 8 Sur No. 50-03, Oficina 5<br>Ibagué, Tolima</a>
+    </address>
+    <p class="pie-tel"><a href="https://wa.me/573043384240" target="_blank" rel="noopener noreferrer">WhatsApp 304 338 4240</a><a href="tel:+573013710504">Celular 301 371 0504</a><a href="tel:+576085159784">Fijo (608) 515 9784</a><a href="mailto:ingeotol@gmail.com">ingeotol@gmail.com</a></p>
+    <nav class="pie-legal" aria-label="Legal">
+      <a href="legal.html#terminos">Términos de uso</a>
+      <a href="legal.html#datos">Datos personales</a>
+      <a href="legal.html#cookies">Cookies</a>
+      <a href="legal.html#aviso">Aviso legal</a>
+    </nav>
+    <p class="pie-fin">INGEOTOL S.A.S. Ingeniería Geotécnica del Tolima. NIT 901.035.664-1</p>
+  </div>
+</footer>
+<aside class="aviso" aria-label="Aviso de privacidad" hidden>
+  <p>Esta página no usa cookies de rastreo. <a href="legal.html#cookies">Ver política</a></p>
+  <button class="boton" type="button">Entendido</button>
+</aside>
+</body>
+</html>

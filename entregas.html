@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="css/estilo.css">
 <script src="js/sitio.js" defer></script>
 <link rel="stylesheet" href="css/entregas.css">
+<script src="js/paquetes.js" defer></script>
 <script src="js/entregas.js" defer></script>
 </head>
 <body class="p-texto p-entregas">
@@ -67,7 +68,7 @@
 
     <div class="paso-e" data-e="revision" hidden>
       <h2>Su estudio está hecho</h2>
-      <p>Son 91 hojas. Abra cada documento: se ve completo, con el detalle protegido.</p>
+      <p id="dice-r">Son 91 hojas. Abra cada documento: se ve completo, con el detalle protegido.</p>
       <ul class="paquete">
         <li class="ancho"><button type="button" data-ver="plano"><img src="img/vista-plano-1.webp" width="1500" height="904" alt="Plano de ubicación de los sondeos, borroso y con marca de agua"><b>Plano de ubicación de sondeos</b><span>1 hoja</span></button></li>
         <li><button type="button" data-ver="informe"><img src="img/vista-informe-1.webp" width="900" height="1165" alt="Portada del informe, con los nombres tapados"><b>Informe</b><span>40 hojas</span></button></li>
@@ -79,7 +80,7 @@
 
     <div class="paso-e" data-e="pago" hidden>
       <h2>Pague y reciba todo</h2>
-      <p>Cuando el pago queda en firme se liberan las 91 hojas, con todo el detalle y listas para descargar.</p>
+      <p id="dice-p">Cuando el pago queda en firme se liberan las 91 hojas, con todo el detalle y listas para descargar.</p>
       <fieldset class="medios"><legend>¿Cómo quiere pagar?</legend>
         <label><input type="radio" name="medio" value="PSE" checked><svg class="ic" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M24,104H48v64H32a8,8,0,0,0,0,16H224a8,8,0,0,0,0-16H208V104h24a8,8,0,0,0,4.19-14.81l-104-64a8,8,0,0,0-8.38,0l-104,64A8,8,0,0,0,24,104Zm40,0H96v64H64Zm80,0v64H112V104Zm48,64H160V104h32ZM128,41.39,203.74,88H52.26ZM248,208a8,8,0,0,1-8,8H16a8,8,0,0,1,0-16H240A8,8,0,0,1,248,208Z"/></svg><span>PSE</span></label><label><input type="radio" name="medio" value="Tarjeta"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M224,48H32A16,16,0,0,0,16,64V192a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V64A16,16,0,0,0,224,48Zm0,16V88H32V64Zm0,128H32V104H224v88Zm-16-24a8,8,0,0,1-8,8H168a8,8,0,0,1,0-16h32A8,8,0,0,1,208,168Zm-64,0a8,8,0,0,1-8,8H120a8,8,0,0,1,0-16h16A8,8,0,0,1,144,168Z"/></svg><span>Tarjeta</span></label><label><input type="radio" name="medio" value="Transferencia"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M72,104a8,8,0,0,1,8-8h96a8,8,0,0,1,0,16H80A8,8,0,0,1,72,104Zm8,40h96a8,8,0,0,0,0-16H80a8,8,0,0,0,0,16ZM232,56V208a8,8,0,0,1-11.58,7.15L192,200.94l-28.42,14.21a8,8,0,0,1-7.16,0L128,200.94,99.58,215.15a8,8,0,0,1-7.16,0L64,200.94,35.58,215.15A8,8,0,0,1,24,208V56A16,16,0,0,1,40,40H216A16,16,0,0,1,232,56Zm-16,0H40V195.06l20.42-10.22a8,8,0,0,1,7.16,0L96,199.06l28.42-14.22a8,8,0,0,1,7.16,0L160,199.06l28.42-14.22a8,8,0,0,1,7.16,0L216,195.06Z"/></svg><span>Transferencia</span></label></fieldset>
       <p class="nota" id="medio-t"></p>
