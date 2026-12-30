@@ -3,7 +3,7 @@
   const S = $('#prensa'); if (!S) return;
   const B = $$('.muestras button', S), v = $('video', S), num = $('.fuerza b', S), c = $('.fuerza canvas', S), g = c.getContext('2d'), M = matchMedia('(max-width: 760px)').matches ? '-m' : '', FIN = 131, CPS = 24;
   // fuerza en kilos según el cuadro: la arcilla cede sin pico, la arena llega a un pico y pierde fuerza, la roca sube recta y se acaba
-  const F = { arcilla: f => 11 * (1 - Math.exp(-Math.max(0, f - 12) / 26)), arena: f => f < 58 ? 96 * Math.sin(entre(0, 1, (f - 12) / 46) * Math.PI / 2) : 96 - 58 * entre(0, 1, (f - 58) / 16), roca: f => f < 86 ? 15000 * entre(0, 1, (f - 12) / 74) ** 1.12 : 0 }, TOPE = { arcilla: 11, arena: 96, roca: 15000 };
+  const F = { arcilla: f => 11 * (1 - Math.exp(-Math.max(0, f - 12) / 26)), arena: f => f < 58 ? 96 * Math.sin(entre(0, 1, (f - 12) / 46) * Math.PI / 2) : 96 - 58 * entre(0, 1, (f - 58) / 16), roca: f => f < 86 ? 15000 * entre(0, 1, (f - 12) / 73) ** 1.12 : 0 }, TOPE = { arcilla: 11, arena: 96, roca: 15000 };
   let q = '', vivo = false, solo = true, reloj = 0, lazo = false;
   const pinta = f => {
     const w = c.clientWidth, h = c.clientHeight, d = Math.min(devicePixelRatio || 1, 2), x = f => 4 + f / FIN * (w - 16), y = k => h - 6 - k / TOPE[q] * (h - 20); if (c.width !== Math.round(w * d)) { c.width = Math.round(w * d); c.height = Math.round(h * d) }
